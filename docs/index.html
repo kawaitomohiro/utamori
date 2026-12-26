@@ -689,6 +689,10 @@ button.fuda:active{transform:translateY(-5px) scale(1.03)}
 @media(min-width:641px) and (max-width:900px) and (min-height:481px){.bar .kiku1{flex:1 1 0;min-width:0}.bar .kiku1 .mark{display:none}.bar .kiku1 .txt{font-size:16px}.bar .pill,.bar .nokori{font-size:16px}}
 @media(max-height:480px) and (min-aspect-ratio:1/1){#yomibar:not(.kb){max-height:52px}#yomibar:not(.kb) .txt{font-size:14px;line-height:1.2}}
 
+/* 歌の窓：「歌をきく」と「とじる」を 下に ならべて いつも見せる（説明が長くても かくれない） */
+#modal .kF{position:sticky;bottom:-6px;z-index:2;display:flex;gap:14px;justify-content:center;align-items:center;margin:8px -12px -6px;padding:8px 12px 8px;background:#f8eed6}
+#modal .kF .btn,#modal .kF .close{margin:0;flex:0 1 auto;white-space:nowrap}#modal .kF .close{position:static;box-shadow:none;clip-path:none}
+
 </style>
 </head>
 <body>
@@ -1515,7 +1519,7 @@ const kajin = (() => {
   function kuwashiku(n) {
     const p = FUDA[n - 1];
     if (!S.atta.includes(n)) return modal('<div class="h">まだ ねむっている歌人</div><p>' + p.iro + 'の札で この歌をとると、目をさます。</p>');
-    modal((E_ARU.includes('k' + f3(n)) ? '<img class="kei" src="img/keshiki/' + f3(n) + '.webp" alt="歌の景色">' : '') + '<div class="kk"><img src="img/kajin/' + f3(n) + '.webp" alt=""><div><p class="kokoro">' + butaiRuby(p.h) + '</p>' + uraHtml(p) + (S.mi[n] ? '<p class="kinS">上の句の うちに 取れた札</p>' : '<p class="madaS">上の句の うちに 取ると、金の札になる。</p>') + (p.ho ? '<p class="honto"><b>本当の話</b>' + esc(p.ho) + '</p>' : '') + '<button class="btn" id="kY">歌をきく</button></div></div>', () => { $('#kY').onclick = () => yomi.nagasu([yomi.kami(p), yomi.shimo(p)]); });
+    modal((E_ARU.includes('k' + f3(n)) ? '<img class="kei" src="img/keshiki/' + f3(n) + '.webp" alt="歌の景色">' : '') + '<div class="kk"><img src="img/kajin/' + f3(n) + '.webp" alt=""><div><p class="kokoro">' + butaiRuby(p.h) + '</p>' + uraHtml(p) + (S.mi[n] ? '<p class="kinS">上の句の うちに 取れた札</p>' : '<p class="madaS">上の句の うちに 取ると、金の札になる。</p>') + (p.ho ? '<p class="honto"><b>本当の話</b>' + esc(p.ho) + '</p>' : '') + '</div></div><button class="btn" id="kY">歌をきく</button>', () => { const f = document.createElement('div'); f.className = 'kF'; $('#mClose').before(f); f.append($('#kY'), $('#mClose')); $('#kY').onclick = () => yomi.nagasu([yomi.kami(p), yomi.shimo(p)]); });
   }
   return { show };
 })();
