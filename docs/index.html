@@ -422,6 +422,214 @@ body.koi #sita button{background:rgba(24,17,54,.8);border-color:rgba(255,224,138
 @media(max-height:700px) and (min-aspect-ratio:1/1){.menu{bottom:80px}}
 @media(max-height:420px){#hA,body[data-ima="home"] #sita{bottom:20px}.menu{bottom:74px}.hG button{padding:.4vh 8px}}
 
+/* ═════ 和の部品：朱塗り・紺塗り・ひのき・くるみ・錦の額・蒔絵の額 ═════ */
+:root{--iShu:url(img/heya/shu.webp);--iAi:url(img/heya/ai.webp);--iHi:url(img/heya/hinoki.webp);--iKu:url(img/heya/kurumi.webp);--iWa:url(img/heya/waku.webp);--iHa:url(img/heya/hako.webp);--go:"Hiragino Mincho ProN","Yu Mincho","BIZ UDMincho","Noto Serif JP",serif;--kinj:#ffe9b0}
+body{background:#1a1333}
+.btn,.back,.pill,.usuB,#modal .close,.nokori,#sita button,.tag,.hT>b,.cT>b,.hG button,#hA,#hA.mada,.kiku1,#yomibar,.kotoba{border-radius:0;background:none;box-shadow:none;border-style:solid;border-color:transparent;font-family:var(--go)}
+.btn{border-width:12px 18px;border-image:var(--iHi) 34 fill/12px 18px stretch;padding:4px 14px;color:#3a2414;filter:drop-shadow(0 4px 3px rgba(20,8,4,.42));position:relative;transition:transform .12s,filter .12s;line-height:1.35}
+.btn.main,.menu .main{border-image-source:var(--iShu);color:#fff6da;text-shadow:0 2px 3px #5b0d04;box-shadow:none;filter:drop-shadow(0 5px 4px rgba(20,8,4,.5)) drop-shadow(0 0 10px rgba(255,196,92,.35))}
+.btn:active,.pill:active,.back:active,.usuB:active,.hG button:active,#sita button:active{transform:translateY(3px) scale(.985);filter:brightness(.92) drop-shadow(0 1px 1px rgba(20,8,4,.5));box-shadow:none}
+.btn.main::after{content:"";position:absolute;inset:-6px -12px;background:linear-gradient(105deg,transparent 42%,rgba(255,250,220,.55) 50%,transparent 58%) no-repeat;background-size:300% 100%;background-position:130% 0;animation:tsuya 5s infinite;pointer-events:none}
+@keyframes tsuya{0%,62%{background-position:130% 0}92%,100%{background-position:-60% 0}}
+.btn:disabled{filter:grayscale(.6) opacity(.6)}
+.back{border-width:9px 14px;border-image:var(--iKu) 30 fill/9px 14px stretch;color:#ffeccb;padding:2px 6px;filter:drop-shadow(0 3px 3px rgba(20,8,4,.4));text-shadow:0 1px 2px #2b1206}
+.pill{border-width:9px 13px;border-image:var(--iHi) 30 fill/9px 13px stretch;padding:4px 8px;color:#3a2414;filter:drop-shadow(0 3px 2px rgba(20,8,4,.32));transition:transform .12s}
+.pill.on{border-image-source:var(--iAi);background:none;color:var(--kinj);filter:drop-shadow(0 0 7px rgba(224,160,40,.75)) drop-shadow(0 3px 2px rgba(20,8,4,.4))}
+.usuB,.cT .usuB{border-width:9px 14px;border-image:var(--iAi) 34 fill/9px 14px stretch;color:var(--kinj);padding:1px 8px;font-weight:700;font-size:calc(16px*var(--fs1));filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));line-height:1.35}
+.usuB small{display:block;font-size:.74em;opacity:.85}
+.tag{font-size:calc(17px*var(--fs1));font-weight:800;padding:5px 14px;border-radius:5px;border:0;background:#241a44;color:var(--kinj);white-space:nowrap;box-shadow:inset 0 0 0 1.5px rgba(255,224,138,.75),0 2px 6px rgba(20,8,4,.35)}
+.tag.c-青{background:#2b5c9e;color:#fff}.tag.c-桃{background:#c2507d;color:#fff}.tag.c-黄{background:#dcb13a;color:#2a2238}.tag.c-緑{background:#357a4c;color:#fff}.tag.c-橙{background:#cc6a24;color:#fff}.kinT{background:linear-gradient(100deg,#b57f1d,#f3d27a 45%,#b57f1d);color:#3a2406}
+.lab{font-family:var(--go);font-size:calc(19px*var(--fs));display:flex;align-items:center;gap:12px;margin:14px 0 7px}.lab::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--kin),transparent)}.lab small{font-weight:600}
+#sita{gap:6px}
+#sita button,body.koi #sita button{width:60px;min-width:60px;height:60px;padding:0;border:0;background:url(img/heya/maruai.webp) center/100% 100% no-repeat;color:var(--kinj);font-size:22px;line-height:1;filter:drop-shadow(0 3px 4px rgba(10,4,20,.5))}
+#btnOto{font-size:19px!important}#btnOto small{display:block;font-size:11px;margin-top:1px}
+
+/* ── 部屋 ── */
+.scr.on:has(>.heya){padding:0}
+.heya{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:10px 12px 84px;isolation:isolate}
+.hE{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;animation:heyaDeru 1.1s cubic-bezier(.2,.8,.3,1) both}@keyframes heyaDeru{from{opacity:.2;transform:scale(1.06)}}
+.hT{width:100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hT>b,.cT>b{font:800 calc(min(28px,6vw)*var(--fs1))/1.3 var(--go);letter-spacing:.08em;border-width:10px 22px;border-image:var(--iAi) 34 fill/10px 22px stretch;color:var(--kinj);padding:0 10px;text-shadow:0 0 12px rgba(255,190,80,.5);filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));white-space:nowrap}
+.hT .asoB,.hT #mbT{margin-left:auto}
+.waku,#modal .box,.nafuda{border:34px solid transparent;border-image:var(--iWa) 92 fill/34px round;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 12px 22px rgba(20,6,10,.45))}
+.waku{width:min(100%,760px);margin:auto;padding:4px 14px 8px;animation:wakuDeru .55s cubic-bezier(.2,1.1,.4,1) both}@keyframes wakuDeru{from{opacity:0;transform:translateY(26px) scale(.98)}}
+.panel{max-width:760px}.panel .btn.main{margin-top:20px}
+.waku>.btn.main,.waku>.btn.hajime{display:block;margin:20px auto 0;min-width:62%;font-size:calc(26px*var(--fs1))}
+.komaka{margin-top:12px}.komaka summary{cursor:pointer;list-style:none;font:700 calc(17px*var(--fs1))/1.5 var(--go);padding:7px 14px;background:rgba(152,106,46,.14);border-left:5px solid var(--kin);display:flex;gap:12px;flex-wrap:wrap}.komaka summary::-webkit-details-marker{display:none}.komaka summary::before{content:"▶";font-size:.75em;align-self:center;color:var(--beni);transition:transform .2s}.komaka[open] summary::before{transform:rotate(90deg)}.komaka summary span{color:#6d5430;font-size:.86em;align-self:center}
+.waku .row{gap:9px}
+#modal{background:rgba(14,8,30,.68)}#modal .box{max-width:740px;padding:2px 12px 6px;max-height:94vh;max-height:94svh}#modal.on .box{animation:wakuDeru .35s cubic-bezier(.2,1.1,.4,1) both}
+#modal .h{text-align:center;letter-spacing:.06em}#modal .h::after{content:"";display:block;height:2px;margin:6px auto 0;width:min(300px,70%);background:linear-gradient(90deg,transparent,var(--kin),transparent)}
+#modal .close{border-width:10px 18px;border-image:var(--iAi) 34 fill/10px 18px stretch;color:var(--kinj);padding:2px 26px;font-size:calc(18px*var(--fs1));filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.kekka{background:none;padding:0;margin:0 auto;font-family:var(--go)}.kekka .big{color:#a4260f;font-size:calc(38px*var(--fs1));text-shadow:0 2px 0 #f6dc9b}.kekka img{height:150px;filter:drop-shadow(0 6px 8px rgba(60,30,10,.35));animation:fuwaI 3.4s infinite}@keyframes fuwaI{50%{transform:translateY(-6px)}}
+
+/* ── 遊び方の絵とき ── */
+.asoG{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.asoK{text-align:center;display:flex;flex-direction:column}.asoE{--w:50px;height:150px;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;align-content:center;background:url(img/heya/h07.webp) center/300%;border:3px solid var(--kin);overflow:hidden;padding:5px;position:relative}.asoE .fuda{flex:none}
+.asoK p{margin-top:9px;line-height:1.5;position:relative;padding-top:2px}.asoK p i{display:inline-block;font:800 17px/27px var(--go);width:27px;height:27px;border-radius:50%;background:var(--beni);color:#fff;margin-right:5px}.asoK p b{font-family:var(--go);font-size:calc(17px*var(--fs1))}.asoK p small{display:block;font-size:calc(14.5px*var(--fs1));margin-top:3px;color:#5a4a3a;font-weight:600}
+.asoE .fuki,.asoE .uraF{background:#fffdf4;border:2px solid var(--kin);border-radius:14px;padding:5px 12px;font:800 18px/1.4 var(--go)}.asoE .fuki b{color:var(--beni);font-size:1.5em}.asoE .uraF{border-radius:4px;font-size:14px;padding:8px}.asoE .kaoA{height:104px}.asoE .yaji{font-weight:800;font-size:19px;background:#fffdf4;border-radius:20px;padding:0 8px}.asoE .btn{font-size:16px;border-width:8px 11px;border-image-width:8px 11px;padding:0 4px}.asoE .kin{border-image-source:var(--iShu);color:#fff}
+.asoE .ooi{display:flex;flex-wrap:wrap;gap:4px;--w:32px;justify-content:center}.asoE .efuda{height:128px;width:92px;padding:3px;border-width:4px}.asoS{margin-top:12px;text-align:center;font-weight:800;font-family:var(--go)}
+.tabA{display:grid;grid-template-columns:repeat(5,18px);gap:3px;background:#33260f;border:6px solid #2a2238;border-radius:9px;padding:4px 10px;justify-content:center}.tabA s{height:23px;background:#fdf6e4;border:1.5px solid #3f6b46}.tabA i,.tabA em{grid-column:1/-1;font:800 11px/1.2 var(--go);color:#fff;text-align:center}.tabA em{height:3px;background:var(--kin)}
+
+/* ── 遊ぶ場 ── */
+#scr-tori.on,#scr-hyaku.on,#scr-meijin.on{background:none}
+.yukaB{position:fixed;inset:0;z-index:-1;background:url(img/heya/h07.webp) center/cover}.yukaB.mou{background-image:url(img/heya/h08.webp);background-size:100% 100%}.scr.on:has(>.yukaB){isolation:isolate}
+#scr-taisen .dai{background:url(img/heya/h07.webp) center/cover}.mj{background:url(img/heya/h09.webp) center/cover}
+#yomibar,.kiku1,#scr-chaya .bar .kotoba{border-width:9px 16px;border-image:var(--iAi) 34 fill/9px 16px stretch;color:#fff3d2;padding:0 6px;min-height:52px;filter:drop-shadow(0 3px 4px rgba(10,4,20,.35))}.kiku1{height:calc(2.6em + 14px)}
+#yomibar .txt,.kiku1 .txt{font-family:var(--go);font-size:calc(19px*var(--fs1))}
+#yomibar .mark,.kiku1 .mark{width:34px;height:26px;border-radius:0;background:none!important;animation:none!important;display:flex;align-items:center;justify-content:space-between}.mark i{width:4px;height:5px;background:#8d83ad;border-radius:3px}.naka .mark i{background:#ffd36b;animation:nami .75s infinite alternate}.mark i:nth-child(2){animation-delay:-.5s!important}.mark i:nth-child(3){animation-delay:-.2s!important}.mark i:nth-child(4){animation-delay:-.62s!important}.mark i:nth-child(5){animation-delay:-.35s!important}@keyframes nami{to{height:25px}}
+.nokori{border-width:8px 12px;border-image:var(--iKu) 30 fill/8px 12px stretch;color:#ffeccb;padding:2px 4px;font-size:calc(17px*var(--fs1))}
+.fuda{background:#fdf6e4 linear-gradient(120deg,rgba(255,255,255,.65),transparent 34%,rgba(170,120,50,.12));border-color:#2f6a43;box-shadow:0 1px 0 #1c4a2c,0 3px 0 #e9dcc0,0 4px 0 #c7b48c,0 8px 9px rgba(30,30,0,.4);transition:transform .12s}
+button.fuda:active{transform:translateY(-5px) scale(1.03)}
+.fuda.hikari{border-color:var(--beni);box-shadow:0 0 0 5px #ffd95e,0 0 26px 8px #ffe89a}
+.fuda.tora.mukou{animation:mukou .8s forwards}@keyframes mukou{30%{transform:scale(1.12);filter:brightness(.7)}100%{opacity:0;transform:translate(40vw,60vh) rotate(50deg);filter:grayscale(1)}}
+#totta{height:78px;padding:3px 206px 3px 0}#totta .tl{background:none;color:#1f3a1a;font-family:var(--go);text-shadow:0 0 5px #e9f5c4}.mini{border:2px solid var(--kin);border-radius:3px;background:#fffaf0;box-shadow:0 2px 0 #c7b48c,0 4px 5px rgba(30,30,0,.35)}#totta.hiro{padding:0}
+.hanaP{position:fixed;z-index:65;pointer-events:none}.hanaP i{position:absolute;width:20px;height:20px;margin:-10px;background:radial-gradient(circle at 30% 30%,#fff,#ffc2da 55%,#ef7fae);border-radius:80% 0 80% 0;animation:hanaP 1s cubic-bezier(.1,.7,.4,1) both}@keyframes hanaP{from{transform:rotate(var(--a)) translateY(0) scale(.3)}60%{opacity:1}to{opacity:0;transform:rotate(var(--a)) translateY(var(--l)) rotate(200deg)}}
+.shoubuT{display:flex;align-items:center;justify-content:center;gap:12px;height:78px;margin-top:8px;padding-right:200px;font-family:var(--go);font-weight:800}.shoubuT>span{flex:none;text-align:center;font-size:14px;line-height:1.2;color:#fff;background:radial-gradient(circle,#a4260f,#6d1407);border:2px solid #ffd36b;border-radius:50%;width:70px;height:70px;padding-top:9px}.shoubuT>span b{font-size:22px}
+.sb{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;border:9px solid transparent;border-image:var(--iAi) 34 fill/9px 15px stretch;color:var(--kinj);height:74px;padding:0 10px;white-space:nowrap}.sb.te{justify-content:flex-end}.sb img{height:78px;margin-top:-22px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}.sb.te img{filter:grayscale(.85) drop-shadow(0 3px 4px rgba(0,0,0,.5))}
+.sb em{display:flex;gap:4px;font-style:normal}.sb s{text-decoration:none;width:25px;height:34px;border:1.5px dashed rgba(255,224,138,.55);font-size:16px;line-height:31px;text-align:center;color:var(--sumi)}.sb s.on{background:#fffaf0;border:1.5px solid #ffd36b;animation:poyo2 .4s}.sb.te s.on{background:#b9b4c6}@keyframes poyo2{from{transform:scale(1.8);opacity:0}}
+.hanko{position:fixed;inset:0;z-index:66;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(20,8,30,.35),rgba(20,8,30,.72));animation:kataDeru .3s both}.hanko b{font:800 min(38vh,52vw)/1.15 var(--go);width:1.28em;text-align:center;color:#fff3d2;background:#b2260e;border:.05em solid #ffd98a;border-radius:.13em;box-shadow:0 0 90px #ffb03a,inset 0 0 0 .025em #6d1407;transform:rotate(-7deg);animation:osu .5s .15s cubic-bezier(.2,1.5,.4,1) both}.hanko.m b{background:#39335a;box-shadow:0 0 60px #6b63a0}@keyframes osu{from{opacity:0;transform:scale(3) rotate(8deg)}}
+
+/* ── 色えらび ── */
+.iroW{width:min(100%,960px)}.iroQ{text-align:center;font:800 calc(24px*var(--fs1))/1.4 var(--go);margin-bottom:10px}.iroG{gap:14px;justify-content:center}
+.iroB{flex:0 1 150px;padding:0;border-radius:0;transition:transform .2s}.iroB:active{transform:translateY(-8px)}.yamaF{position:relative;display:block;width:78%;aspect-ratio:2/3;margin:6px auto 0}.yamaF i{position:absolute;inset:0;background:var(--u) center/100% 100%;border-radius:5px;box-shadow:0 3px 7px rgba(30,10,5,.45)}.yamaF i:nth-child(1){transform:rotate(-8deg) translate(-7%,3%)}.yamaF i:nth-child(2){transform:rotate(6deg) translate(6%,2%)}
+.iroB b{margin-top:14px;font-size:calc(28px*var(--fs1));width:100%;max-width:112px;padding:3px 0;border:2px solid #fff3cf;outline:2px solid var(--kin)}.iroB b rt{font-size:.38em}.iroB .n{font-family:var(--go);margin-top:7px;font-size:calc(15px*var(--fs1))}
+.joukyu,.waku .joukyu{display:block;width:min(100%,560px);margin:18px auto 0;border-image-source:var(--iAi);color:var(--kinj);box-shadow:none}.kuro{display:block;margin:10px auto 0}
+
+/* ── 札取りの前の「学ぶ」画面 ── */
+.mb{height:100vh;height:100svh;min-height:0;padding-bottom:10px;overflow:hidden}.mb.boke .hE{filter:blur(9px) brightness(.62);transform:scale(1.06);animation:none}
+.mbN{display:flex;gap:7px;margin-left:6px}.mbN s{width:13px;height:13px;transform:rotate(45deg);border:2px solid #fff3cf;background:rgba(24,17,54,.6)}.mbN s.on{background:#ffd36b;box-shadow:0 0 9px #ffc65a}
+.mbD{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.mbH{flex:none;position:relative;width:min(100%,1080px);min-height:132px;display:flex;align-items:center;gap:16px;border:28px solid transparent;border-image:var(--iHa) 90 fill/28px round;color:#fff6da;padding:0 70px 0 156px;font-family:var(--go);filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}.mbH>img{position:absolute;left:-10px;bottom:-14px;height:190px;max-width:160px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:fuwaI 3.6s infinite}
+.mbH p{flex:1;font-weight:700;font-size:calc(min(25px,3.5vh)*var(--fs1));line-height:1.6}.mbH p b{color:#ffd36b}.mbB{flex:none;display:flex;flex-direction:column;gap:7px}.mbB .btn{font-size:calc(20px*var(--fs1));white-space:nowrap}.kokoroS{display:block}.musS{display:block;font-size:.86em;color:#e8dcff}
+.mbF{display:flex;gap:clamp(7px,2vw,26px);justify-content:center;--w:min(calc((100vw - 60px)/var(--n) - 8px),27vh,190px)}.mbF .fuda{animation:mbF .5s both}.mbF .fuda:nth-child(2){animation-delay:.09s}.mbF .fuda:nth-child(3){animation-delay:.18s}.mbF .fuda:nth-child(4){animation-delay:.27s}.mbF .fuda:nth-child(5){animation-delay:.36s}@keyframes mbF{from{opacity:0;transform:translateY(-60px) rotate(9deg)}}.mbF .fuda.buru{animation:buru .35s}.mbF .fuda.totta{border-color:#d9a22c;box-shadow:0 0 0 5px #ffd95e,0 0 50px 16px #fff0b0;transform:scale(1.12);animation:none;transition:transform .3s}
+.kuG{display:flex;flex-direction:row-reverse;gap:4vw;align-items:center;justify-content:center;height:100%}.kuA{display:flex;flex-direction:row-reverse;gap:.5em;background:url(img/heya/waku.webp) center/115%;border:3px solid var(--kin);padding:2.4vh 2vh;font:800 calc(min(4.9vh,5.4vw)*var(--fs1))/1.3 var(--go);box-shadow:0 10px 26px rgba(30,10,5,.4);transition:.4s;max-height:100%}.kuA span,.kuA small{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;white-space:nowrap}.kuA span:nth-of-type(2){margin-top:1em}.kuA span:nth-of-type(3){margin-top:2em}.kuA small{font-size:.55em;background:var(--beni);color:#fff;align-self:flex-start;padding:.6em .3em}.kuA.s small{background:#2f6a43}.kuA.ima{box-shadow:0 0 0 6px #ffd95e,0 0 60px #ffe08a;transform:scale(1.04)}
+.yomiF{text-align:center;font:800 calc(min(2.4vh,3.4vw)*var(--fs1))/1.5 var(--go);background:#fffaf0;border:5px double var(--kin);padding:1.4vh;width:min(38vw,34vh);height:min(52vh,430px);display:flex;flex-direction:column;align-items:center;box-shadow:0 10px 26px rgba(30,10,5,.4);--w:min(22vh,30vw)}.yomiF small{background:var(--beni);color:#fff;padding:2px 18px;font-size:1.1em;margin-bottom:1vh}.yomiF+.yomiF small{background:#2f6a43}.yomiF img{flex:1;min-height:0;max-width:100%;object-fit:contain}.yomiF .fuda{margin:auto}
+.musG{display:flex;flex-direction:column;gap:1.6vh}.mus{display:flex;align-items:center;gap:18px;font:800 calc(min(5.4vh,6vw)*var(--fs1))/1.2 var(--go);border:16px solid transparent;border-image:var(--iHi) 34 fill/16px 22px stretch;padding:0 14px;--w:min(9vh,60px);color:#3a2414}.mus b{color:#c02c12;font-size:1.7em;min-width:1.1em;text-align:center}.mus i{font-style:normal;min-width:4.4em}.mus.ima{--w:min(19vh,130px);font-size:calc(min(7vh,6vw)*var(--fs1))}.mus em{flex:none}
+.michiE{display:flex;gap:clamp(8px,2.4vw,34px);list-style:none;counter-reset:n}.michiE li{counter-increment:n;width:min(29vw,220px);background:url(img/heya/waku.webp) center/200%;border:3px solid var(--kin);padding:26px 10px 18px;text-align:center;position:relative;font-family:var(--go);box-shadow:0 8px 20px rgba(30,10,5,.4)}.michiE li::before{content:counter(n);position:absolute;top:-24px;left:50%;margin-left:-24px;width:48px;height:48px;background:url(img/heya/marushu.webp) center/100% 100%;color:#fff3d2;font:800 23px/48px var(--go)}.michiE b{display:block;font-size:calc(min(23px,4.2vw)*var(--fs1))}.michiE small{font-weight:700}
+.mbM{flex:1;display:flex;gap:clamp(12px,3vw,40px);align-items:center;justify-content:center;width:100%}.mbM button{width:min(46vw,390px);border:32px solid transparent;border-image:var(--iWa) 92 fill/32px round;font-family:var(--go);line-height:1.6;filter:drop-shadow(0 10px 18px rgba(20,6,10,.45));transition:transform .2s;padding-bottom:4px}.mbM button+button{border-image-source:var(--iHa);color:#fff6da}.mbM button:active{transform:scale(1.03)}.mbM img{display:block;height:min(27vh,220px);margin:-20px auto 6px}.mbM b{display:block;font-size:calc(min(29px,4.4vw)*var(--fs1));letter-spacing:.06em}.mbM span{display:block;font-weight:700;font-size:calc(min(18px,3.2vw)*var(--fs1))}.mbM em{display:block;margin-top:10px;font-style:normal;font-weight:800;color:#a4260f}.mbM button+button em{color:#ffd36b}.mbS{font:800 calc(17px*var(--fs1))/1.5 var(--go);background:rgba(24,17,54,.78);color:var(--kinj);padding:4px 22px;margin-bottom:12px}
+.utaD{height:100%;width:min(100%,1080px);display:flex;gap:2vw;align-items:center;justify-content:center}.utaE{height:min(100%,54vh);max-width:58%;aspect-ratio:3/2;object-fit:cover;border:5px solid var(--kin);outline:3px solid #fff3cf;box-shadow:0 12px 34px rgba(0,0,0,.5);animation:utaE 1s both}@keyframes utaE{from{filter:grayscale(1) brightness(.6);transform:scale(.95)}}
+.utaT{display:flex;flex-direction:row-reverse;gap:1.4vh;background:url(img/heya/waku.webp) center/130%;border:3px solid var(--kin);padding:2.4vh 2vh;height:min(100%,56vh);box-shadow:0 10px 26px rgba(0,0,0,.4)}.utaT p{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;font:800 calc(min(3.1vh,25px)*var(--fs1))/1.5 var(--go);letter-spacing:.06em;transition:.3s;height:100%}.utaT .k b{color:#c02c12;font-size:1.35em}.utaT .s{padding-top:3em}.utaT .a{font-size:calc(min(2.3vh,18px)*var(--fs1));text-align:right;color:#6b563c}.utaT .ima{background:linear-gradient(transparent,rgba(255,206,92,.6) 8% 92%,transparent)}
+
+/* ── 絵地図 ── */
+#scr-chizu.on{display:block;overflow:hidden}.cM{position:absolute}.cI{position:absolute;inset:0;background-size:100% 100%;transition:opacity 2.4s ease}.cK{position:absolute;width:34%;pointer-events:none;animation:cK 26s ease-in-out infinite alternate;filter:grayscale(.7) brightness(.95)}@keyframes cK{from{translate:-8% 0}to{translate:14% -6%}}
+#scr-chizu .cT,#scr-kuni .cT,#scr-ma .cT{background:linear-gradient(rgba(12,8,32,.7),transparent);padding-bottom:18px}.cT .back{background:none}.cT>b{margin:0 auto 0 0}.cT>span{background:none}
+#scr-chizu .ougi{position:absolute;flex:none;width:clamp(82px,12.5vh,126px);height:auto;padding:0;border:0;overflow:visible;transform:none!important;display:block;z-index:1;animation:nobori .7s both;filter:drop-shadow(0 8px 9px rgba(8,4,20,.6))}.ougi::after{display:none}@keyframes nobori{from{opacity:0;translate:0 -40px}}
+.nobori{display:flex;justify-content:center;background:center/100% 100% no-repeat;aspect-ratio:291/440;width:100%;padding-top:15%;transform-origin:50% 4%;animation:yureN 5s ease-in-out infinite alternate}@keyframes yureN{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+#scr-chizu .ougi b{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;margin:0;font-size:clamp(16px,2.75vh,27px);line-height:1.2;letter-spacing:.05em;color:#fff;text-shadow:0 2px 4px rgba(20,8,20,.85),0 0 2px #1b1030}
+#scr-chizu .ougi em{margin:-6% 0 0;gap:0;justify-content:center;position:relative}.ougi em img{position:static;width:25%;height:auto;object-fit:contain}
+.ougi.tsugiK{animation:nobori .7s both,tsugiK 2.2s 1s infinite}@keyframes tsugiK{50%{filter:drop-shadow(0 0 22px #ffd36b) brightness(1.1)}}.kokoM{position:absolute!important;left:64%;top:-20%;width:86%;pointer-events:none;animation:fuwaI 2s infinite}.kokoM img{position:static!important;width:74%;height:auto;object-fit:contain}.kokoM u{display:block;text-decoration:none;background:#fffaf0;color:#a4260f;border:2px solid var(--kin);font:800 clamp(12px,1.9vh,16px)/1.5 var(--go);white-space:nowrap;padding:0 7px;width:max-content;margin-top:-6px}
+.ougi.sumi em img{filter:drop-shadow(0 0 7px #ffb54a)}
+.cH{position:absolute;z-index:2;left:12px;bottom:15px;max-width:calc(100% - 226px);font:800 calc(min(21px,3vh)*var(--fs1))/1.4 var(--go);border:10px solid transparent;border-image:var(--iAi) 34 fill/10px 20px stretch;color:var(--kinj);padding:0 16px}
+.shu,.shu:active{transform:translateX(-50%)!important;bottom:84px}
+
+/* ── 国・一番 ── */
+#scr-ma.on{position:fixed;inset:0;min-height:0;padding:0;background:#120d2a;color:#fff6da;font-family:var(--go);display:flex;flex-direction:column}
+.kP{border:32px solid transparent;border-image:var(--iHa) 90 fill/32px round;border-radius:0;background:none;box-shadow:none;padding:2px 14px;width:min(96vw,900px);filter:drop-shadow(0 14px 30px rgba(0,0,0,.55));animation:wakuDeru .5s both;font-family:var(--go)}.kP h2{letter-spacing:.08em;text-shadow:0 0 18px rgba(255,190,80,.55)}
+.kP .btn{color:#3a2414;font-size:calc(19px*var(--fs1))}.kP .btn.main{color:#fff6da;padding:4px 40px;box-shadow:none;font-size:calc(min(27px,4vh)*var(--fs1))}.kB{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;margin-top:1.4vh}.kB .main{flex-basis:auto}
+.danM{display:flex;align-items:center;justify-content:center;gap:0;margin-bottom:4px}.danM>div{width:58px;text-align:center;opacity:.65}.danM>div img{height:min(6.4vh,50px);display:block;margin:0 auto}.danM>div small{display:block;font-weight:800;line-height:1.3;font-size:15px}.danM u{flex:0 1 70px;height:3px;background:linear-gradient(90deg,#8d6a2c,#ffd98a,#8d6a2c);opacity:.7;margin-bottom:20px}.danM .sumi{opacity:1;filter:drop-shadow(0 0 7px #ffb54a)}.danM .ima{opacity:1}.danM .ima img{animation:ima 1.4s infinite}@keyframes ima{50%{transform:scale(1.18);filter:drop-shadow(0 0 9px #ffd36b)}}.danM .kaoM{width:50px;object-fit:cover;object-position:50% 0;border-radius:50%;background:#2c2358;border:2px solid #d9b45c;filter:grayscale(1)}.danM .sumi .kaoM{filter:none}
+.atara{gap:12px;margin:1.2vh 0}.atara button{writing-mode:horizontal-tb;-webkit-writing-mode:horizontal-tb;position:relative;width:min(17.4%,132px);min-width:0;height:min(29vh,218px);border:3px solid #d9b45c;outline:1.5px solid #6e4d15;border-radius:2px;padding:0;background:var(--e) center/cover;box-shadow:0 7px 14px rgba(0,0,0,.5);transition:transform .15s;display:flex;justify-content:center;align-items:center}.atara button:active{transform:translateY(-7px)}
+.atara button.mada{background:linear-gradient(rgba(70,64,100,.62),rgba(40,34,70,.62)),var(--e) center/cover}.atara span{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;background:linear-gradient(90deg,#efe0bd,#fffaf0 20% 80%,#efe0bd);color:var(--sumi);padding:9px 4px;height:86%;font-weight:800;font-size:calc(min(22px,3.1vh)*var(--fs1));line-height:1.3;box-shadow:0 2px 7px rgba(0,0,0,.45);letter-spacing:.04em}.atara b{color:#c02c12;font-size:1.3em}
+.vs{position:relative;flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;gap:2vw}.vL,.vR{height:100%;flex:0 1 34vw;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;animation:hitoL .7s both}.vR{animation-name:hitoR}.vs img{min-height:0;flex:0 1 auto;height:100%;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}.vR.nete img{filter:grayscale(1) brightness(.78) drop-shadow(0 0 18px #9d92d8)}.vs b{position:relative;margin-top:-26px;border:10px solid transparent;border-image:var(--iAi) 34 fill/10px 18px stretch;color:var(--kinj);font-size:calc(min(23px,3.4vh)*var(--fs1));padding:0 18px;white-space:nowrap}.vL b{border-image-source:var(--iShu)}
+.vM{align-self:center;display:flex;flex-direction:column;font:800 min(16vh,15vw)/1.02 var(--go);color:#fff3cd;text-shadow:0 0 34px #ff9a3a,0 5px 0 #8c2c10,0 9px 18px #000}.vM i{font-style:normal;animation:fude .8s .4s both}.vM i+i{animation-delay:.75s}
+.vsP{flex:none;margin:0 auto 12px;max-height:46%;width:min(96vw,760px)}.vsP ul{list-style:none;margin:4px 0 8px}.vsP li b{color:#ffd36b;font-size:1.15em}.serifu{font-size:calc(min(23px,3.2vh)*var(--fs1));color:#e9e0ff}.serifu::before{content:"「"}.serifu::after{content:"」"}
+.vsP.make{margin:auto;max-height:calc(100% - 100px)}.mkI{height:min(24vh,180px);filter:grayscale(1) brightness(.85)}.torareF{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0;--w:min(66px,10vh)}.torareF button{color:#fff6da}.torareF b{display:block;font-size:20px;color:#ffd36b;line-height:1.3}
+
+/* ── 物語の画面 ── */
+.hako{border:34px solid transparent;border-image:var(--iHa) 90 fill/34px round;background:none;border-radius:0;box-shadow:none;padding:4px 14px 0;filter:drop-shadow(0 12px 26px rgba(0,0,0,.6));width:min(97vw,1120px);min-height:26vh}
+.hako b{top:-62px;border:10px solid transparent;border-image:var(--iShu) 34 fill/10px 24px stretch;background:none;border-radius:0;color:#fff3cf;padding:0 26px;font-size:calc(max(20px,min(3.4vh,27px))*var(--fs1));letter-spacing:.12em;text-shadow:0 2px 3px #4c0d04;filter:drop-shadow(0 4px 5px rgba(0,0,0,.5))}.hL b{left:0}.hR b{right:0}.hR b{border-image-source:var(--iAi)}
+.hako p{text-shadow:0 2px 4px #06040f}.hako .okuri{right:0;bottom:-10px}
+.okuri{border:0;width:26px;height:26px;background:radial-gradient(circle at 50% 50%,#ffe9a8 0 18%,transparent 20%),conic-gradient(from 0deg,transparent 0 6%,#ffb6d2 8% 18%,transparent 20% 26%,#ffb6d2 28% 38%,transparent 40% 46%,#ffb6d2 48% 58%,transparent 60% 66%,#ffb6d2 68% 78%,transparent 80% 86%,#ffb6d2 88% 98%,transparent 100%);border-radius:50%;filter:drop-shadow(0 0 7px #ff9fc6);animation:okuri2 2.4s linear infinite}@keyframes okuri2{to{transform:rotate(360deg)}}
+.sasu{border:12px solid transparent;border-image:var(--iAi) 34 fill/12px 24px stretch;background:none!important;border-radius:0!important;padding:3px 26px;color:#fff3d2;filter:drop-shadow(0 5px 8px rgba(0,0,0,.55));letter-spacing:.04em}.tsuyoi .sasu,.mate .sasu{border-image-source:var(--iShu)}@keyframes tsuyoi{50%{scale:1.05}}
+.tsugi{border:12px solid transparent;border-image:var(--iShu) 34 fill/12px 20px stretch;background:none;border-radius:0;box-shadow:none;color:#fff6da;padding:3px 26px;text-shadow:0 2px 3px #4c0d04;filter:drop-shadow(0 5px 6px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(255,200,90,.6))}
+.btB button{border:9px solid transparent;border-image:var(--iAi) 34 fill/9px 14px stretch;background:none;border-radius:0;padding:1px 9px;font-family:var(--go);color:var(--kinj);filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.nafuda{width:min(94vw,640px);padding:4px 16px;filter:drop-shadow(0 0 46px rgba(255,206,110,.75))}.nafuda p{letter-spacing:.1em}.nafuda input{background:linear-gradient(rgba(255,253,246,.9),rgba(255,253,246,.9));border:0;border-bottom:3px solid var(--kin);box-shadow:inset 0 0 0 1.5px rgba(185,141,53,.5);border-radius:0;letter-spacing:.14em;outline:none}.nafuda input:focus{box-shadow:inset 0 0 0 2.5px var(--kin),0 0 20px rgba(255,200,90,.7)}.nafuda .btn{min-width:56%}
+.kata.maki{background:url(img/heya/waku.webp) center/155% 155%;border:0;box-shadow:0 14px 40px rgba(0,0,0,.6);padding-left:calc(3.4vh + 12px);padding-right:calc(3.4vh + 12px)}.kata.maki::before,.kata.maki::after{content:"";position:absolute;top:-2.4vh;bottom:-2.4vh;width:20px;background:linear-gradient(#e9c668 0 3%,#7a5312 4% 5%,transparent 5% 95%,#7a5312 95% 96%,#e9c668 97%),linear-gradient(90deg,#3b1208,#a03a20 45%,#3b1208);border-radius:5px;box-shadow:0 4px 12px rgba(0,0,0,.5)}.kata.maki::before{left:-9px}.kata.maki::after{right:-9px}
+.tobira{border-left:0;border-right:0;outline:0}.tobira::before,.tobira::after{content:"";position:absolute;top:0;bottom:0;width:30px;background:url(img/heya/hako.webp) 0 50%/auto 130%;box-shadow:0 0 14px rgba(0,0,0,.5);animation:none}.tobira::before{left:-28px}.tobira::after{right:-28px;transform:scaleX(-1)}
+.t_me .na{border:16px solid transparent;border-image:var(--iHi) 34 fill/22px 14px stretch;background:none;filter:drop-shadow(0 7px 10px rgba(0,0,0,.5));box-shadow:none;padding:1vh .4vh;color:#3a2414}
+
+/* ── トップ ── */
+.menu .main{border-width:14px 22px;border-image-width:14px 22px;padding:.5vh 10px;font-size:calc(min(29px,4.1vh)*var(--fs1));letter-spacing:.06em}
+.hG{gap:1.1vh 10px}.hG button{border-width:11px 16px;border-image:var(--iAi) 34 fill/11px 16px stretch;padding:.2vh 0;color:var(--kinj);filter:drop-shadow(0 4px 4px rgba(6,3,20,.5));transition:transform .12s}.hG span{color:#e9e0ff}
+#hA,#hA.mada{height:auto;border-width:10px 15px;border-image:var(--iKu) 30 fill/10px 15px stretch;color:#ffeccb;padding:6px 4px;filter:drop-shadow(0 3px 4px rgba(6,3,20,.5))}#hA.mada{border-image-source:var(--iShu);color:#fff6da}
+
+/* ── 茶屋・対戦・名人戦・歌人帖 ── */
+.yama{border:0;border-radius:6px;background:url(img/heya/ura_shu.webp) center/100% 100%;box-shadow:2px 3px 0 #f3e6c4,4px 6px 0 #9c1c0c,6px 9px 0 #f3e6c4,8px 12px 0 #9c1c0c,10px 15px 0 #f3e6c4,14px 22px 18px rgba(40,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:0;transition:transform .12s}.yama span{background:#fffaf0;color:#7a1608;font:800 calc(17px*var(--fs1))/1.5 var(--go);padding:1px 12px;border:2px solid var(--kin);margin-bottom:9%;white-space:nowrap}
+.efuda{position:relative;border-width:5px;border-radius:7px;box-shadow:0 0 0 2.5px #e7c66b,0 10px 20px rgba(40,0,0,.5);background:linear-gradient(#fffdf6,#f6e9cb)}.efuda em{position:absolute;left:8px;top:8px;font:800 calc(23px*var(--fs1))/1.15 var(--go);background:#357a4c;color:#fff;padding:5px 5px;writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;box-shadow:0 0 0 2px #fff3cf}.c2-hi em{background:#c2507d}.c2-bo em{background:#4a4a52}
+#scr-chaya .bar .kotoba{line-height:1.35;padding:2px 8px;display:flex;align-items:center}
+.suteba{background:none;color:#fff3d2;font-family:var(--go);text-shadow:0 2px 4px #5b0000;padding:0;width:min(20vw,190px)}.kasane{position:relative;height:min(24vh,150px)}.kasane i{position:absolute;left:50%;top:50%;width:min(13vh,84px);aspect-ratio:2/3;margin:calc(min(13vh,84px)*-.75) calc(min(13vh,84px)*-.5);background:url(img/heya/ura_shu.webp) center/100% 100%;border-radius:4px;box-shadow:0 0 0 2px #f3e6c4,0 4px 8px rgba(40,0,0,.5);transform:rotate(var(--r))}
+.hito{border:11px solid transparent;border-image:var(--iHi) 34 fill/11px 14px stretch;border-radius:0;background:none;padding:0;color:#3a2414;filter:drop-shadow(0 4px 5px rgba(50,0,0,.4));transition:.2s}.hito.on{border-color:transparent;border-image-source:var(--iAi);color:var(--kinj);transform:translateY(-7px);filter:drop-shadow(0 0 13px #ffd36b)}
+.gawa .kotoba{border-width:7px 14px;border-image:var(--iAi) 34 fill/7px 14px stretch;color:#fff3d2;padding:0 8px;line-height:1.4}.motte span{background:none;color:#1f3a1a;text-shadow:0 0 5px #e9f5c4}.sakai{background:linear-gradient(#6e4d15,#e9c668 30% 60%,#6e4d15);padding:3px}.kiku .btn{border-image-source:var(--iShu);color:#fff6da;box-shadow:none;border-width:14px 20px;border-image-width:14px 20px;padding:0 12px}.kiku .oshita{background:none;border-image-source:var(--iAi);color:#ffd95e}
+.uraBox{border:30px solid transparent;border-image:var(--iWa) 92 fill/30px round;background:none;padding:0 8px;border-radius:0}
+.mjA{background:none;border:14px solid transparent;border-image:var(--iAi) 34 fill/14px 18px stretch;color:var(--kinj);border-radius:0;padding:4px 0}.mjA hr{border-top-color:#d9b45c}.mjS{background:linear-gradient(90deg,transparent,rgba(255,211,107,.6),transparent)}.mj .aki.ok{border-color:rgba(255,224,138,.5)}
+.aiteG .pill img{height:104px}
+.kcard{background:url(img/heya/waku.webp) center/260%;border:4px solid #a07a3c;border-radius:4px;box-shadow:0 5px 9px rgba(40,15,0,.45);transition:transform .15s}.kcard:active{transform:translateY(-4px)}.kcard b{background:#3a2414;color:#ffeccb;padding:4px 2px}.kcard.kin{border-color:#f0c64f;box-shadow:0 0 0 2px #8c5f10,0 0 15px #ffcf55,0 5px 9px rgba(40,15,0,.45)}.kcard.kin b{background:linear-gradient(100deg,#a8741a,#f3d27a 50%,#a8741a);color:#3a2406}.kcard .iro{border-radius:50%;box-shadow:0 0 0 2px #fff3cf}.kcard.mada{background-color:#8f8172;background-blend-mode:multiply}.kcard.mada b{background:#6a5c50}
+#kI{width:min(100%,1100px);justify-content:center}#kgrid{width:min(100%,1100px)}
+.kinS{font:800 calc(16px*var(--fs1))/1.5 var(--go);background:linear-gradient(100deg,#e2b84c,#fbe7a8 50%,#e2b84c);padding:3px 12px;margin-top:8px}.madaS{font-size:calc(15px*var(--fs1));color:#6d5430;margin-top:8px}
+.tsuzukiN{border-radius:0;border-left:5px solid var(--beni)}.kp button{min-height:60px}.kp .pill{font-size:26px}
+
+@media(max-width:640px){.waku,#modal .box,.nafuda{border-width:24px;border-image-width:24px;padding:2px 4px}.asoG{grid-template-columns:1fr;gap:8px}.asoK{display:grid;grid-template-columns:128px 1fr;gap:10px;text-align:left;align-items:center}.asoE{height:108px;--w:35px}.asoE .kaoA{height:62px}.asoE .fuki{font-size:14px;padding:3px 7px}.asoE .btn{font-size:13px;border-width:6px 8px;border-image-width:6px 8px;padding:0}.asoE .ooi{--w:20px;gap:2px}.asoE .efuda{height:96px;width:70px}.tabA{grid-template-columns:repeat(5,12px)}.tabA s{height:13px}.asoK p{margin:0}.iroG{flex-wrap:wrap;gap:8px 12px}.iroB{flex:0 0 28%}.iroB b{font-size:20px;margin-top:9px}.btn{border-width:10px 13px;border-image-width:10px 13px;padding:3px 6px}
+.kP{border-width:22px;border-image-width:22px;padding:0 2px}.danM>div{width:46px}.danM u{flex-basis:22px}.atara{gap:5px}.atara button{width:19%}.atara span{font-size:calc(min(18px,2.8vh)*var(--fs1));padding:6px 2px}.kP .btn.main{padding:3px 18px}
+.shoubuT{padding-right:0;gap:4px;margin-bottom:62px}.sb{padding:0;height:62px;gap:2px;flex-wrap:wrap;justify-content:center!important;align-content:center;border-image-width:7px 8px;border-width:7px 8px}.sb img{display:none}.sb b{font-size:13px;line-height:1.2;order:-1;width:100%;text-align:center}.sb s{width:14px;height:19px;font-size:10px;line-height:17px}.sb em{gap:2px}.shoubuT>span{width:50px;height:50px;font-size:10px;padding-top:6px}.shoubuT>span b{font-size:16px}
+#totta{padding-right:0;margin-bottom:64px}.cH{font-size:14px;bottom:84px;max-width:calc(100% - 24px)}.hT>b{letter-spacing:.02em}.suteba{width:22vw;font-size:13px}.yama span{font-size:13px;padding:1px 6px}.efuda em{font-size:16px}.usuB{font-size:14px}}
+@media(max-aspect-ratio:1/1){.mbH{padding:8px 0 0;flex-wrap:wrap;gap:8px;border-width:24px;border-image-width:24px}.mbH>img{height:13vh;top:-13vh;bottom:auto;left:-6px}.mbH p{flex:1 1 100%;font-size:calc(min(20px,2.7vh)*var(--fs1))}.mbB{flex-direction:row;margin:0 auto}.mbB .btn{font-size:17px}.mbD{padding-bottom:9vh}.mbM{flex-direction:column}.mbM button{width:min(94vw,440px);border-width:24px;border-image-width:24px;line-height:1.4}.mbM img{height:14vh;float:left;margin:0 10px 0 -8px}.mbM br{display:none}.mbM b{font-size:21px}.mbM em{margin-top:3px}.utaD{flex-direction:column;gap:1vh}.utaE{max-width:92%;height:auto;max-height:21vh}.utaT{height:37vh;padding:1.4vh}.utaT p{font-size:calc(min(2.05vh,20px)*var(--fs1))}.utaT .a{font-size:1.6vh}.mbF{flex-wrap:wrap;--w:min(27vw,17vh)}.kuA{font-size:calc(min(3.6vh,5.6vw)*var(--fs1))}.yomiF{width:43vw;height:40vh}.mus{font-size:calc(min(3.4vh,5.4vw)*var(--fs1));gap:9px}.michiE{flex-direction:column;gap:26px}.michiE li{width:70vw;padding:16px 8px 8px}.hako{border-width:24px;border-image-width:24px;padding:4px 4px 0}.hako b{top:-50px}.vM{font-size:9vh}.vs img{height:auto}.vsP{max-height:56%;margin-bottom:78px}.vsP.make{margin:auto}.vsP .kB{flex-direction:column;gap:6px}#scr-chizu .ougi{width:clamp(64px,10.4vh,120px)}#scr-chizu .ougi b{font-size:clamp(14px,2.2vh,25px)}}
+@media(max-height:480px){.kP:not(.vsP){display:grid;grid-template-columns:auto auto;column-gap:16px;align-content:center;padding:0;border-width:20px;border-image-width:20px;margin-bottom:8px;max-height:calc(100% - 62px)}.kP:not(.vsP) .danM{grid-column:1/-1;margin:0}.kP .danM small{display:inline}.kP:not(.vsP) .atara{grid-column:1;grid-row:2/5;margin:0;gap:6px}.kP .atara button{width:62px;height:150px}.kP .atara span{font-size:15px}.kP:not(.vsP) .kB{flex-direction:column;grid-column:2;gap:4px;margin:0}.kP h2{font-size:21px}.kP p{font-size:14px;line-height:1.4}.danM>div img{height:26px}.danM>div{width:64px}.danM u{margin:0}.hT{margin-bottom:4px}.hT>b,.cT>b{font-size:19px;border-width:7px 16px;border-image-width:7px 16px}.mbH{min-height:84px;border-width:18px;border-image-width:18px;padding-left:112px}.mbH>img{height:112px;max-width:112px}.mbH p{font-size:16px;line-height:1.4}.mbB .btn{font-size:15px;border-width:7px 12px;border-image-width:7px 12px;padding:0 6px}.vs b{font-size:14px;margin-top:-14px}.vsP{max-height:60%;border-width:18px;border-image-width:18px;margin-bottom:4px}.vsP ul{margin:0}.cH{font-size:14px;bottom:4px}#scr-chizu .ougi{width:64px}#scr-chizu .ougi b{font-size:13px}#sita button,body.koi #sita button{width:48px;min-width:48px;height:48px;font-size:17px}.mbM img{height:22vh;margin-top:-26px}.mbM b{font-size:20px}.mbM button{border-width:22px;border-image-width:22px;line-height:1.35}.mbS{display:none}.utaT{height:58vh}.utaT p{font-size:3.6vh}.utaT .a{font-size:3vh}.shu{bottom:6px}.mkI{display:none}.torareF{--w:40px}}
+
+/* 直し：短冊の文字と帯・丸ボタンとの重なり・取られた札 */
+.kuA,.utaT{background:linear-gradient(90deg,#f3e4c0,#fffaf0 7% 93%,#f3e4c0);border:4px solid #a07a3c;outline:2px solid #f0d58e;outline-offset:-9px;padding:3.2vh 2.6vh}
+.asoE .san{height:auto;width:30%}
+.mbN{background:rgba(24,17,54,.72);padding:7px 10px}
+.mbH{align-self:flex-start;width:min(calc(100% - 206px),1000px)}
+.torareF .fuda{display:block;flex:none;margin:0 auto}
+#modal .kei{max-height:27vh;border-radius:0;border:3px solid var(--kin)}
+.danM>div small{font-size:16px}
+@media(max-aspect-ratio:1/1){.mbH{width:100%;margin-bottom:66px}.mbH p{padding-left:0}}
+@media(max-height:480px){.mbH{width:calc(100% - 170px)}}
+
+.torareF .fuda{color:var(--sumi)}
+.utaT{height:auto;max-height:100%;gap:2.6vh}.utaT p{height:auto;font-size:calc(min(4vh,33px)*var(--fs1))}.utaT p span{display:block;white-space:nowrap}.utaT p span:nth-child(2){margin-top:.7em}.utaT p span:nth-child(3){margin-top:1.4em}.utaT .k b{font-size:1.25em}.utaT .s{padding-top:0;margin-top:2.6em}.utaT .a{font-size:calc(min(2.5vh,20px)*var(--fs1));align-self:flex-end}
+.yomiF p{font-size:.8em}
+.michiE li{padding-top:34px}.michiE small{font-size:calc(17px*var(--fs1))}
+.asoE .kaoA.san{position:static;flex:0 0 27%;width:27%;min-width:0;height:auto;object-fit:contain}
+#modal .kei{max-height:22vh}
+@media(max-aspect-ratio:1/1){.utaE{max-height:18vh}.utaT{height:auto;padding:1.6vh 2vh;gap:1.6vh}.utaT p{font-size:calc(min(2.7vh,28px)*var(--fs1))}.utaT .a{font-size:1.9vh}.mbS{margin-bottom:78px}}
+@media(max-width:640px){.mbM em{font-size:15px}.make .mkI{height:14vh}.torareF{--w:44px;gap:7px;margin:4px 0}.torareF b{font-size:16px}.make .btn.main{font-size:19px;white-space:nowrap}.vsP.make{max-height:calc(100% - 170px);margin-top:4px}.asoE .uraF{font-size:11px;padding:4px;line-height:1.3}.asoE .yaji{font-size:13px;padding:0 4px}.tsuzukiN{font-size:15px}}
+@media(max-height:480px){.utaT p{font-size:4.6vh}.utaT .a{font-size:3.4vh}.utaT{padding:9px 12px}}
+
+.mbH p,.asoK p,.asoK p small,.kP p,.serifu{text-wrap:balance}
+@media(max-aspect-ratio:1/1){.mb .hT>b{font-size:18px;border-width:8px 12px;border-image-width:8px 12px;padding:0 4px}.mb .hT{gap:7px;margin-bottom:6px}}
+@media(max-height:480px){
+.waku,#modal .box{border-width:22px;border-image-width:22px;padding:0 6px}.waku .lab{margin:3px 0 3px;font-size:16px}.waku .pill{min-height:40px;font-size:15px;padding:0 6px;border-width:7px 11px;border-image-width:7px 11px}.waku>.btn.main,.waku>.btn.hajime{margin-top:8px;font-size:20px;min-height:46px}.komaka{margin-top:6px}.komaka summary{padding:3px 12px;font-size:15px}.aiteG .pill img{height:52px}
+.iroQ{font-size:18px;margin:0}.yamaF{width:44%;margin-top:2px}.iroB b{margin-top:8px;font-size:19px}.iroB .n{margin-top:3px}.waku .joukyu{margin-top:8px;font-size:17px;padding:0}.iroW .kuro{margin-top:5px;font-size:14px}.heya:not(.mb){padding-bottom:20px}
+.asoE{height:92px;--w:34px}.asoE .kaoA{height:58px}.asoE .ooi{--w:19px;gap:2px}.asoE .efuda{height:84px;width:60px}.asoE .fuki{font-size:14px;padding:2px 8px}.tabA s{height:12px}.asoK p{margin-top:4px;font-size:14px}.asoK p b{font-size:15px}.asoK p small{font-size:13px;margin:0}.asoS{margin-top:4px}#modal .h{font-size:19px;margin-bottom:4px}
+.kP:not(.vsP){width:calc(100% - 184px);margin:0 auto 8px 8px}.kP:not(.vsP):not(:has(.atara)){display:block;text-align:center}.danM .kaoM{width:27px}
+.shoubuT{padding-right:166px;gap:6px;height:56px;margin-top:4px}.sb{height:52px;padding:0 2px;gap:4px;min-width:0}.sb img{height:52px;margin-top:-10px}.sb s{width:17px;height:24px;font-size:11px;line-height:22px}.sb em{gap:2px}.sb b{font-size:13px}.shoubuT>span{width:52px;height:52px;font-size:11px;padding-top:6px}.shoubuT>span b{font-size:16px}
+#scr-chaya .hito{min-width:0}#scr-chaya .bar~:last-child{padding-right:166px}}
+
+@media(max-aspect-ratio:1/1){.mbD .utaE{max-height:14.5vh}}
+@media(max-height:480px){.kP:not(.vsP):not(:has(.atara)) .kB{flex-direction:row}#scr-chaya .efuda{height:50vh}#scr-chaya .yama{height:42vh}}
+#sita button,body.koi #sita button{width:54px;min-width:54px;height:54px}
+.btn.main::after{inset:0}
+.hito{min-width:0;border-width:9px;border-image-width:9px}
+@media(max-height:480px){#sita button,body.koi #sita button{width:48px;min-width:48px;height:48px}.kp button{min-height:36px;font-size:20px}.kp .pill{font-size:20px;border-width:6px 9px;border-image-width:6px 9px}#modal .btn{padding-top:0;padding-bottom:0}#modal .close{min-height:36px;margin-top:5px}}
+
+.mbH p,.asoK p,.kP p,.serifu,.hako p,.kokoro{word-break:auto-phrase}
+#modal .close{position:sticky;bottom:0;z-index:2}
+@media(max-height:700px){#modal .kei{max-height:17vh}}
+@media(max-width:640px){#modal .kei{max-height:15vh}.yomiF p{font-size:.68em}}
+.uraK span,.uraS span{display:inline-block;margin-right:.55em}
+@media(max-width:640px){.aiteG .pill{grid-template-columns:58px 1fr}.aiteG .pill img{height:52px;width:58px}}
+@media(max-width:640px){.kasane i{width:46px;margin:-34px -23px;rotate:0deg}.kasane{height:90px;overflow:hidden}.cT>b{font-size:18px;border-width:8px 12px;border-image-width:8px 12px;padding:0 3px;letter-spacing:.03em}.vsP li b{word-break:keep-all}}
+@media(max-width:640px) and (max-height:720px){.cT .back{font-size:15px;padding:0 2px}.cT .usuB{font-size:13px;padding:0 2px}.cT{gap:5px}.kP:not(.vsP) .atara button{height:20vh}.kP h2{font-size:22px}.danM{margin-bottom:0}.kP:not(.vsP) .kB{flex-direction:row;gap:5px;margin-top:6px}.kP .kB .btn{font-size:16px;min-height:44px}.kP .kB .btn.main{font-size:19px}.kP .kB .usuB{font-size:14px}.make .mkI{height:9vh}.make .torareF{margin:2px 0}.make .serifu{font-size:17px}.vsP.make .kB{gap:3px}.asoK p b{font-size:15px}}
+.nobori{padding-top:12%}#scr-chizu .ougi b{font-size:clamp(14px,2.5vh,25px);line-height:1.15;letter-spacing:.02em}
+@media(max-aspect-ratio:1/1){#scr-chizu .ougi b{font-size:clamp(13px,2.05vh,24px)}}
+@media(max-height:480px){#scr-chizu .ougi b{font-size:12px}}
+@media(max-width:640px) and (max-height:720px){.kP:not(.vsP) .atara button{height:23vh}.kP .atara span{font-size:15px;padding:4px 1px;height:92%}.danM>div img{height:34px}.iroW .kuro{margin-right:auto;margin-left:0}}
+.btn.shu{position:absolute;padding:4px 34px}
+@media(max-width:640px){.btn.shu,.btn.shu:active{left:8px;bottom:22px;transform:none!important;font-size:16px;padding:2px 5px;min-height:46px}}
+@media(max-height:480px){.btn.shu{bottom:6px;padding:0 20px;min-height:44px;font-size:17px}}
+@media(min-width:641px){.btn.shu{left:calc(50% + 46px);bottom:12px;padding:2px 14px;font-size:20px}}
+@media(max-height:480px){.btn.shu{left:50%;font-size:17px;padding:0 8px}}
+@media(min-width:641px) and (max-width:900px) and (min-height:481px){.btn.shu{left:auto;right:206px;transform:none!important;font-size:17px;padding:2px 4px}#scr-chizu .cH{font-size:17px;padding:0 6px;border-width:10px 14px;border-image-width:10px 14px}}
+
 </style>
 </head>
 <body>
@@ -433,6 +641,9 @@ body.koi #sita button{background:rgba(24,17,54,.8);border-color:rgba(255,224,138
 <section class="scr" id="scr-chaya"></section>
 <section class="scr" id="scr-kajin"></section>
 <section class="scr" id="scr-mono"></section>
+<section class="scr" id="scr-iro"></section>
+<section class="scr" id="scr-ma"></section>
+<section class="scr" id="scr-manabu"></section>
 <section class="scr" id="scr-chizu"></section>
 <section class="scr" id="scr-kuni"></section>
 <section class="scr" id="scr-owari"></section>
@@ -457,9 +668,9 @@ const FUDA = [{"n":1,"iro":"桃","t":"と","kami":"秋の田の かりほの庵�
 'use strict';
 const $ = (q) => document.querySelector(q);
 const esc = (s) => String(s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');
-const SHOKI = () => ({ v: 1, size: 0, oto: 1, na: '', mono: {}, kai: 3, haya: 'yukkuri', rule: 'seishiki', anki: 30, nin: 4, mai: 50, semi: 'bo', atta: [], tori: {}, tsuzuki: {}, tt: {}, up: 0 });
+const SHOKI = () => ({ v: 1, size: 0, oto: 1, na: '', mono: {}, kai: 3, haya: 'yukkuri', rule: 'seishiki', anki: 30, nin: 4, mai: 50, semi: 'bo', atta: [], tori: {}, mi: {}, shi: [], tsuzuki: {}, tt: {}, up: 0 });
 let S = SHOKI();
-const KAGI = 'utamori_k_', IMAK = 'utamori_ima', KONOMI = ['kai', 'haya', 'hw', 'ha', 'mj', 'mm', 'ma', 'ms'];
+const KAGI = 'utamori_k_', IMAK = 'utamori_ima', KONOMI = ['michi', 'kai', 'haya', 'hw', 'ha', 'mj', 'mm', 'ma', 'ms'];
 const shirushi = (d) => { let s = 0; for (let i = 0; i < 11; i++) s += +d[i] * [3, 7, 1][i % 3]; return String((10 - (s % 10)) % 10); };
 const codeOK = (c) => typeof c === 'string' && /^[0-9]{12}$/.test(c) && c[11] === shirushi(c);
 const ransuu = (n) => Array.from(crypto.getRandomValues(new Uint32Array(n)), (x) => x % 10).join('');
@@ -472,6 +683,7 @@ if (!codeOK(S.code)) { S.code = atarashiiCode(); S.born = +ransuu(14); }
 if (!kimari && S.atta.length + ((S.mono || {}).yonda || []).length) { kaku(); try { localStorage.setItem(IMAK, S.code); kimari = true; } catch (e) {} } // 前の形の記録を引きつぐ
 function awase(o, net) {
   (o.atta || []).forEach((n) => { if (!S.atta.includes(n)) S.atta.push(n); }); Object.keys(o.tori || {}).forEach((n) => { S.tori[n] = Math.max(S.tori[n] || 0, o.tori[n]); });
+  S.mi = Object.assign({}, o.mi, S.mi); S.shi = [...new Set([...(S.shi || []), ...(o.shi || [])])]; if (!S.michi && o.michi) S.michi = o.michi;
   const a = o.mono || {}, b = (S.mono = S.mono || {}), atarashii = net && (o.up || 0) > (S.up || 0); b.yonda = [...new Set([...(b.yonda || []), ...(a.yonda || [])])]; b.dan = b.dan || {}; Object.keys(a.dan || {}).forEach((k) => { b.dan[k] = Math.max(b.dan[k] || 0, a.dan[k]); }); if (a.fin) b.fin = 1; if (o.mita) S.mita = 1; if (!S.na && o.na) S.na = o.na;
   S.tsuzuki = S.tsuzuki || {}; S.tt = S.tt || {}; ['hyaku', 'meijin'].forEach((k) => { const x = (o.tt || {})[k] || 0; if (x > (S.tt[k] || 0)) { S.tt[k] = x; if ((o.tsuzuki || {})[k]) S.tsuzuki[k] = o.tsuzuki[k]; else delete S.tsuzuki[k]; } });
   if (atarashii) { [...KONOMI, 'tei'].forEach((k) => { if (o[k] !== undefined) S[k] = o[k]; }); if (a.yomi) b.yomi = a.yomi; }
@@ -489,7 +701,7 @@ function irekae(s) {
   S = Object.assign(SHOKI(), s, { size, oto }); if (!S.born) S.born = +ransuu(14); kaku(); try { localStorage.setItem(IMAK, S.code); kimari = true; } catch (e) {}
 }
 const yobinaNaosu = (v) => [...v.replace(/[{}<>\s　]+/g, '')].slice(0, 8).join('');
-function atta(n) { if (!S.atta.includes(n)) { S.atta.push(n); } S.tori[n] = (S.tori[n] || 0) + 1; hozon(); }
+function atta(n, kami) { if (!S.atta.includes(n)) { S.atta.push(n); } if (kami) S.mi[n] = 1; S.tori[n] = (S.tori[n] || 0) + 1; hozon(); }
 
 let IMA = '';
 function mise(id) {
@@ -519,7 +731,7 @@ $('#btnZen').onclick = () => {
 };
 sizeApply();
 $('#btnOto').onclick = () => { MUS.kirikae(); otoApply(); };
-function otoApply() { $('#btnOto').textContent = S.oto === 0 ? '曲なし' : '曲あり'; }
+function otoApply() { $('#btnOto').innerHTML = S.oto === 0 ? '曲<small>なし</small>' : '曲<small>あり</small>'; }
 otoApply();
 
 function load(on) { $('#load').classList.toggle('on', !!on); }
@@ -527,7 +739,7 @@ function load(on) { $('#load').classList.toggle('on', !!on); }
 /* 01b_hikae.js */
 'use strict';
 const susunda = (s) => !!((s.atta || []).length || ((s.mono || {}).yonda || []).length || Object.keys(s.tsuzuki || {}).length);
-const okuruMono = () => { const o = { mono: Object.assign({}, S.mono) }; ['v', 'born', 'up', 'mita', 'atta', 'tori', 'tsuzuki', 'tt', 'tei', ...KONOMI].forEach((k) => { if (S[k] !== undefined) o[k] = S[k]; }); return o; };
+const okuruMono = () => { const o = { mono: Object.assign({}, S.mono) }; ['v', 'born', 'up', 'mita', 'atta', 'tori', 'mi', 'shi', 'tsuzuki', 'tt', 'tei', ...KONOMI].forEach((k) => { if (S[k] !== undefined) o[k] = S[k]; }); return o; };
 const HIKAE = (() => {
   let jou = 'mada', busy = false, t = 0, toki = 0; const NAI = TANMATSU || location.protocol === 'file:'; // 保存先の無い置き場（GitHub・ChatGPT・ファイル）では 端末だけ
   async function post(p, b) {
@@ -562,7 +774,7 @@ const HIKAE = (() => {
 'use strict';
 const JOKA = false;
 const yomi = (() => {
-  let han = 0, naru = false, tomeru = null;
+  let han = 0, naru = false, tomeru = null, osoi = false; // osoi＝いまの歌の 上の句が もう終わっている
   const el = new Audio(); el.preload = 'auto';
   const yukkuri = () => S.haya === 'yukkuri';
   function init() {
@@ -617,14 +829,14 @@ const yomi = (() => {
   const JK = ['なにわずに〜、さくやこのはな〜、ふゆごも〜り', 'いまを〜はるべと、さくやこの〜はな'];
   const joka = () => [() => koe(JK[0], 'audio/joka_k.mp3'), ma(800), () => koe(JK[1], 'audio/joka_s.mp3'), ma(1000), () => koe(JK[1], 'audio/joka_s.mp3')];
   function hitotsu(o) {
-    const st = [];
+    const st = [], fushi = async () => { osoi = true; }; if (!o.mou) osoi = false;
     if (o.joka && JOKA) st.push(...joka(), ma(2000));
     else if (S.kai === 1 && o.mae) st.push(shimo(o.mae), ma(500));
-    st.push(async () => o.hajimari(), kami(o.p));
+    st.push(async () => o.hajimari(), kami(o.p), fushi);
     if (S.kai > 1) for (let i = 0; i < (o.shimoKai || S.kai); i++) st.push(ma(300), shimo(o.p));
     return nagasu(st);
   }
-  return { init, stop, hitotsu, nagasu, kami, shimo, uta, kiru };
+  return { init, stop, hitotsu, nagasu, kami, shimo, uta, kiru, get osoi() { return osoi; } };
 })();
 
 /* 02b_oto.js */
@@ -710,6 +922,8 @@ document.addEventListener('visibilitychange', () => { const a = OTO.ac; if (!a) 
 
 /* 03_fuda.js */
 'use strict';
+function kuwake(t, K) { const R = ['']; t.split(' ').forEach((g) => { const i = R.length - 1; if (R[i].length >= K[i] && i < K.length - 1) R.push(g); else R[i] += g; }); return R; }
+const kuKami = (p) => kuwake(p.kk, [5, 7, 5]), kuShimo = (p) => kuwake(p.sk, [7, 7]);
 const mazeru = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const IRO = ['青', '桃', '黄', '緑', '橙'];
 const IRO_YOMI = { 青: 'あお', 桃: 'もも', 黄: 'き', 緑: 'みどり', 橙: 'だいだい' };
@@ -729,9 +943,10 @@ function narabe(el, n, W, H, retsu) {
   el.style.setProperty('--w', w + 'px');
   return w;
 }
+const kuHtml = (t, n) => t.map((k) => { const m = Math.min(n, k.length); n -= m; return '<span>' + (m ? '<b>' + esc(k.slice(0, m)) + '</b>' : '') + esc(k.slice(m)) + '</span>'; }).join('');
 function uraHtml(p) {
-  return '<div class="uraK"><b>' + esc(p.kim) + '</b>' + esc(p.kk.split(' ').join('').slice(p.kim.length)) + '</div>' +
-    '<div class="uraS">' + esc(p.sk.split(' ').join('')) + '</div>' +
+  return '<div class="uraK">' + kuHtml(kuKami(p), p.kim.length) + '</div>' +
+    '<div class="uraS">' + kuHtml(kuShimo(p), 0) + '</div>' +
     '<div class="uraJ">' + esc(p.kami) + '<br>' + esc(p.shimo) + '</div>' +
     '<div class="uraA">' + esc(p.a) + '（' + esc(p.ay) + '）</div>';
 }
@@ -742,31 +957,69 @@ function yomikata(mae, ato) {
     '<div class="lab">読む速さ</div><div class="row" data-g="haya">' + ha.map((k) => '<button class="pill" data-v="' + k[0] + '">' + k[1] + '</button>').join('') + '</div>' + (ato || '');
 }
 function erabiTsunagu(box) {
-  const mark = () => box.querySelectorAll('[data-g]').forEach((r) => r.querySelectorAll('.pill').forEach((b) => b.classList.toggle('on', String(S[r.dataset.g]) === b.dataset.v)));
+  const mark = () => box.querySelectorAll('[data-g]').forEach((r) => r.querySelectorAll('.pill').forEach((b) => b.classList.toggle('on', String(S[r.dataset.g]) === b.dataset.v))) || box.querySelectorAll('details.komaka').forEach((d) => { d.querySelector('summary span').textContent = [...d.querySelectorAll('.pill.on')].map((b) => b.firstChild.textContent).join('・'); });
   box.querySelectorAll('[data-g] .pill').forEach((b) => { b.onclick = () => { const k = b.parentNode.dataset.g, v = b.dataset.v; S[k] = /^\d+$/.test(v) ? +v : v; hozon(); mark(); }; });
   mark();
 }
 
+/* 03b_heya.js */
+'use strict';
+const heyaE = (n) => 'img/heya/' + n + '.webp';
+function heya(z, o) {
+  z.innerHTML = '<div class="heya"><img class="hE" src="' + (o.e.includes('/') ? o.e : heyaE(o.e)) + '" alt=""><div class="hT"><button class="back">← もどる</button><b>' + o.t + '</b>' + (o.tag || '') + (o.k ? '<button class="usuB asoB">遊び方</button>' : '') + '</div><div class="waku panel' + (o.c ? ' ' + o.c : '') + '">' + o.naka + '</div></div>';
+  z.querySelector('.back').onclick = o.modoru || home.show; if (o.k) { z.querySelector('.asoB').onclick = () => asobikata(o.k); if (!shitteru('aso' + o.k)) asobikata(o.k); }
+}
+const shitteru = (k) => (S.shi || []).includes(k), oboeta = (k) => { S.shi = S.shi || []; if (!S.shi.includes(k)) { S.shi.push(k); hozon(); } };
+const komaka = (t, h) => '<details class="komaka"><summary>' + t + '<span></span></summary>' + h + '</details>';
+const chiisaF = (n, c) => '<span class="fuda ' + (c || '') + '">' + torifuda(FUDA[n - 1]) + '</span>';
+const chiisaE = (n, c) => '<span class="efuda ' + (c || '') + '"><img src="' + e3(n) + '" alt=""></span>';
+const ASOBI = {
+  tori: ['札取りの 遊び方', [
+    ['<img class="kaoA" src="img/kao/oki_majime.webp" alt=""><span class="fuki">むらさめの〜</span>', '歌が 読まれる。', 'さいしょに 上の句、つぎに 下の句。'],
+    [chiisaF(18) + chiisaF(87, 'hikari') + chiisaF(57), '下の句の札を さがして、さわる。', '札に 書いてあるのは、下の句だけ。'],
+    [chiisaF(87) + '<span class="yaji">→</span><span class="uraF">むらさめの<br>つゆも<br>まだひぬ</span>', '取った札を おすと、上の句が 見える。', '上の句と 下の句を、いっしょに おぼえよう。']]],
+  hyaku: ['百首の札取りの 遊び方', [
+    ['<span class="ooi">' + [2, 17, 33, 57, 62, 70, 77, 81, 87, 18].map((n) => chiisaF(n)).join('') + '</span>', '百首ぜんぶを 取る。', '20分くらい かかる。とちゅうで やめても、つづきから できる。'],
+    ['<span class="fuki oo"><b>む</b>らさめの</span><span class="yaji">→</span>' + chiisaF(87, 'hikari'), '決まり字で 取る。', '「む」で始まる歌は 一首だけ。だから「む」で 取れる。'],
+    ['<span class="fuki">あと 10まい</span>', 'おそかった札が、さいごに 分かる。', 'その札だけを れんしゅうできる。']]],
+  taisen: ['たいせんの 遊び方', [
+    ['<span class="tabA"><i>あいて</i>' + '<s></s>'.repeat(10) + '<em></em>' + '<s></s>'.repeat(10) + '<i>自分</i></span>', 'タブレットを 平らに置いて、向かい合う。', '手前の10枚が 自分の陣。奥の10枚が 相手の陣。'],
+    [chiisaF(87, 'hikari') + '<span class="btn oshi">とった！</span>', '札に さわって、「とった！」を おす。', '先に さわった人が おす。'],
+    ['<span class="btn oshi kin">勝ち！</span>', '自分の陣の札が 先になくなれば 勝ち。', '相手の陣の札を取ると、自分の札を 1まい 送れる。']]],
+  meijin: ['名人戦の 遊び方', [
+    ['<img class="kaoA san" src="img/kao/koto_yaru.webp" alt=""><img class="kaoA san" src="img/kao/oki_majime.webp" alt=""><img class="kaoA san" src="img/kajin/097.webp" alt="">', '相手を えらんで、1人で たたかう。', '自分の陣の札が 先になくなれば 勝ち。'],
+    ['<span class="fuki">ちはやぶる〜</span><span class="yaji">✕</span>', '場にない歌（空札）も 読まれる。', '空札のときは、どの札にも さわらない。'],
+    [chiisaF(17) + '<span class="yaji">→ 相手へ</span>', '相手の陣の札を取ると、1まい 送れる。', '自分が お手つきをすると、1まい もらう。']]],
+  chaya: ['坊主めくりの 遊び方', [
+    [chiisaE(17, 'c2-to'), '殿が 出たら、もらえる。', ''],
+    [chiisaE(12, 'c2-bo'), '坊主が 出たら、手札を ぜんぶ 場に出す。', ''],
+    [chiisaE(9, 'c2-hi'), '姫が 出たら、場の札を ぜんぶ もらう。', '場に 札がなければ、もう1回 めくる。']], 'さいごに 札を いちばん多く持っていた人の 勝ち。'],
+};
+function asobikata(k) {
+  const a = ASOBI[k]; oboeta('aso' + k);
+  modal('<div class="h">' + a[0] + '</div><div class="asoG">' + a[1].map((x, i) => '<div class="asoK"><div class="asoE">' + x[0] + '</div><p><i>' + (i + 1) + '</i><b>' + x[1] + '</b>' + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</p></div>').join('') + '</div>' + (a[2] ? '<p class="asoS">' + a[2] + '</p>' : '')); $('#mClose').textContent = 'わかった';
+}
+addEventListener('load', () => ['waku', 'hako', 'shu', 'ai', 'hinoki', 'kurumi', 'h07'].forEach((n) => { new Image().src = heyaE(n); }));
+
 /* 04_tori.js */
 'use strict';
 const tori = (() => {
-  let hai, jun, ban, mae, totta, machigai, uke, hint, iro, O = {}, han = 0;
-  const Z = () => $('#scr-tori');
+  let hai, jun, ban, mae, totta, torare, machigai, uke, hint, iro, kizu, mou, jibun, teki, ct, yasumi = 0, O = {}, han = 0;
+  const Z = () => $('#scr-tori'), F_ = () => !!window.__fast;
   const moji = (t, naka) => { const e = $('#yomiTxt'); if (!e) return; e.textContent = t; $('#yomibar').classList.toggle('naka', !!naka); };
   function start(i, modoru2) {
-    O = { modoru2 }; han++; document.body.classList.remove('koi'); MUS.stop(); yomi.stop(); iro = i;
-    Z().innerHTML = '<div class="h1"><button class="back">← もどる</button><span class="tag c-' + i + '">' + i + 'の札</span></div>' +
-      '<div class="panel">' + yomikata('', '<button class="btn main" id="tGo">れんしゅうを はじめる</button>') + '</div>';
-    Z().querySelector('.back').onclick = modoru2 || home.show; erabiTsunagu(Z()); $('#tGo').onclick = hajime; mise('tori');
+    O = { modoru2 }; han++; clearTimeout(ct); document.body.classList.remove('koi'); MUS.stop(); yomi.stop(); iro = i;
+    heya(Z(), { e: 'h01', t: '札取り', tag: '<span class="tag c-' + i + '">' + i + 'の 20まい</span>', k: 'tori', modoru: modoru2 || (() => home.iro('tori')), naka: yomikata('', '<button class="btn main" id="tGo">札取りを はじめる</button>') });
+    erabiTsunagu(Z()); $('#tGo').onclick = hajime; mise('tori');
   }
-  function hajime() { const m = FUDA.filter((p) => p.iro === iro); asobu({ iro, ba: m, yomu: mazeru(m), modoru: O.modoru2 || home.show, modoru2: O.modoru2 }); }
+  function hajime() { const m = FUDA.filter((p) => p.iro === iro); asobu({ iro, ba: m, yomu: mazeru(m), modoru: O.modoru2 || (() => home.iro('tori')), modoru2: O.modoru2 }); }
   function asobu(o) {
-    const g = ++han; yomi.stop(); O = o; iro = o.iro;
-    hai = mazeru(o.ba).map((p) => ({ p, sumi: false })); jun = o.yomu; ban = 0; mae = null; totta = []; machigai = 0; uke = false;
-    Z().innerHTML = '<div class="bar"><button class="back">← もどる</button><div id="yomibar"><span class="mark"></span><span class="txt" id="yomiTxt"></span></div>' +
-      (o.kara ? '<button class="pill nai" id="bNai">場に ない</button>' : '<button class="pill" id="bHint">ヒント</button>') + '<button class="pill" id="bMou">もういちど</button><span class="nokori" id="nokori"></span></div>' +
-      '<div id="toriba" class="ba"></div><div id="totta"></div>';
-    Z().querySelector('.back').onclick = () => { han++; yomi.stop(); o.modoru(); };
+    const g = ++han; clearTimeout(ct); yomi.stop(); O = o; iro = o.iro;
+    hai = mazeru(o.ba).map((p) => ({ p, sumi: false })); jun = o.yomu.slice(); ban = 0; mae = null; totta = []; torare = []; mou = {}; machigai = jibun = teki = 0; uke = false; const A = o.aite;
+    Z().innerHTML = '<div class="yukaB"></div><div class="bar"><button class="back">← もどる</button><div id="yomibar"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span class="txt" id="yomiTxt"></span></div>' +
+      (o.kara ? '<button class="pill nai" id="bNai">場に ない</button>' : A ? '' : '<button class="pill" id="bHint">ヒント</button>') + '<button class="pill" id="bMou">もういちど</button><span class="nokori" id="nokori"></span></div>' +
+      '<div id="toriba" class="ba"></div>' + (A ? '<div class="shoubuT"><div class="sb me"><img src="img/kao/shu_yaru.webp" alt=""><b>自分</b><em></em></div><span>先に<br><b>' + A.saki + '</b>まい</span><div class="sb te"><em></em><b>' + A.na + '</b><img src="' + A.e + '" alt=""></div></div>' : '<div id="totta"></div>');
+    Z().querySelector('.back').onclick = () => { han++; clearTimeout(ct); yomi.stop(); o.modoru(); };
     $('#toriba').innerHTML = hai.map((h, i) => '<button class="fuda" data-i="' + i + '">' + torifuda(h.p) + '</button>').join('');
     $('#toriba').querySelectorAll('.fuda').forEach((f) => { f.onpointerdown = () => tap(+f.dataset.i, f); });
     if ($('#bHint')) $('#bHint').onclick = hintOn; if ($('#bNai')) $('#bNai').onclick = nai; $('#bMou').onclick = () => { if (uke) yomu(g, true); };
@@ -774,25 +1027,40 @@ const tori = (() => {
   }
   function okinaoshi() {
     const t = $('#toriba'); if (!t || IMA !== 'tori') return;
-    narabe(t, hai.length, innerWidth - 24, innerHeight - t.getBoundingClientRect().top - 74 - 10);
+    narabe(t, hai.length, innerWidth - 24, innerHeight - t.getBoundingClientRect().top - (innerWidth <= 640 ? 134 : 74) - 14);
   }
   addEventListener('resize', okinaoshi);
-  async function yomu(g, mou) {
-    const p = jun[ban]; if (!mou) hint = 0;
-    $('#nokori').textContent = 'のこり ' + (jun.length - ban) + (O.kara ? '首' : 'まい');
-    const joka = JOKA && !mou && ban === 0 && S.kai === 1;
-    moji(joka ? 'はじめの歌（序歌）' : mae && S.kai === 1 && !mou ? '前の下の句…' : 'よみあげ中', true);
-    const ok = await yomi.hitotsu({ p, mae: mou ? null : mae, joka, hajimari: () => { if (g !== han) return; uke = true; moji(O.mieru ? '「' + p.sk.split(' ').join('') + '」' : 'よみあげ中', true); } });
+  async function yomu(g, mo) {
+    const p = jun[ban], b = ban; if (!mo) { hint = 0; kizu = false; }
+    $('#nokori').textContent = O.aite ? (ban + 1) + '首め' : 'のこり ' + (jun.length - ban) + (O.kara || O.kibishii ? '首' : 'まい');
+    const joka = JOKA && !mo && ban === 0 && S.kai === 1;
+    moji(joka ? 'はじめの歌（序歌）' : mae && S.kai === 1 && !mo ? '前の下の句…' : 'よみあげ中', true);
+    const ok = await yomi.hitotsu({ p, mae: mo ? null : mae, joka, mou: mo, hajimari: () => {
+      if (g !== han) return; uke = true; moji(O.mieru ? '「' + p.sk.split(' ').join('') + '」' : 'よみあげ中', true);
+      if (O.aite && !mo) { clearTimeout(ct); ct = setTimeout(() => { if (g === han && uke && b === ban) torareru(); }, F_() ? (window.__aite === undefined ? 1e6 : window.__aite) : O.aite.ma(p)); }
+    } });
     if (ok && g === han && uke) moji(O.mieru ? '「' + p.sk.split(' ').join('') + '」と 同じ札は？' : O.kara ? '場に あるかな？' : 'どの札かな？', false);
   }
+  const fudaE = (i) => $('#toriba').children[i];
   function tap(i, el) {
-    const h = hai[i]; if (!uke || h.sumi) return;
+    const h = hai[i]; if (!uke || h.sumi || Date.now() < yasumi) return;
     const p = jun[ban];
-    if (h.p !== p) { machigai++; OTO.nari('kobu'); if (O.kara && O.kara.includes(p.n)) moji('この歌の札は、場にない', false); el.classList.remove('buru'); void el.offsetWidth; el.classList.add('buru'); return; }
-    uke = false; yomi.stop(); h.sumi = true; el.classList.add('tora'); OTO.nari('taiko'); OTO.koto(OTO.dan(5 + (ban % 5)), 0.25, 0.06); const hajimete = !S.atta.includes(p.n); if (O.owari && hajimete) { S.tori[p.n] = (S.tori[p.n] || 0) + 1; machiAtta.push(p.n); } else atta(p.n); totta.unshift(p); mae = p; ban++;
-    document.querySelectorAll('#toriba .fuda').forEach((f) => f.classList.remove('usui', 'hikari'));
-    moji(hajimete && !O.owari ? 'とれた！　' + p.a + ' が目をさました' : 'とれた！　' + p.a, false); tottaEgaku();
-    const g = han; setTimeout(() => { if (g !== han) return; if (ban < jun.length) yomu(g, false); else owari(); }, window.__fast ? 150 : S.kai === 1 ? 1100 : O.owari ? 1500 : 2600);
+    if (h.p !== p) { machigai++; kizu = true; yasumi = Date.now() + (F_() ? 0 : 1000); OTO.nari('kobu'); moji(O.kara && O.kara.includes(p.n) ? 'この歌の札は、場にない' : O.aite ? 'お手つき。ひと呼吸 おこう' : 'ちがう札。もういちど よく聞こう', false); el.classList.remove('buru'); void el.offsetWidth; el.classList.add('buru'); return; }
+    const kami = !yomi.osoi && !O.mieru && hint === 0; uke = false; clearTimeout(ct); yomi.stop(); document.querySelectorAll('#toriba .fuda').forEach((f) => f.classList.remove('usui', 'hikari'));
+    if (O.kibishii && (kizu || hint) && (mou[p.n] || 0) < 2) { mou[p.n] = (mou[p.n] || 0) + 1; jun.push(p); mae = p; ban++; el.classList.add('hikari'); OTO.nari('ki'); moji('その札。あとで もう一度 読まれるよ', false); const g = han; setTimeout(() => { if (g === han) el.classList.remove('hikari'); }, F_() ? 60 : 1500); return tsugi(); }
+    h.sumi = true; el.classList.add('tora'); OTO.nari('taiko'); OTO.koto(OTO.dan(5 + (ban % 5)), 0.25, 0.06); const hajimete = !S.atta.includes(p.n);
+    if (kami && !kizu) S.mi[p.n] = 1; if (O.owari && hajimete) { S.tori[p.n] = (S.tori[p.n] || 0) + 1; machiAtta.push(p.n); } else atta(p.n);
+    totta.unshift(p); jibun++; mae = p; ban++; if (kami && !kizu) hana(el);
+    moji((kami && !kizu ? '上の句で とれた！　' : 'とれた！　') + p.a + (hajimete && !O.owari ? ' が目をさました' : ''), false); tottaEgaku(); tsugi();
+  }
+  function torareru() { const p = jun[ban], i = hai.findIndex((h) => h.p === p); uke = false; yomi.stop(); hai[i].sumi = true; fudaE(i).classList.add('tora', 'mukou'); OTO.nari('ki'); teki++; torare.push(p); mae = p; ban++; moji(O.aite.na + 'に とられた　' + p.a, false); tottaEgaku(); tsugi(); }
+  function hana(el) { const r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'hanaP'; d.style.left = r.left + r.width / 2 + 'px'; d.style.top = r.top + r.height / 2 + 'px'; d.innerHTML = Array.from({ length: 12 }, (_, i) => '<i style="--a:' + i * 30 + 'deg;--l:' + (70 + i % 3 * 34) + 'px"></i>').join(''); document.body.append(d); setTimeout(() => d.remove(), 1100); }
+  function tsugi() {
+    const g = han, A = O.aite; setTimeout(() => { if (g !== han) return; if (A && (jibun >= A.saki || teki >= A.saki)) return shoubu(jibun >= A.saki); if (ban < jun.length) yomu(g, false); else owari(); }, F_() ? 150 : S.kai === 1 ? 1100 : O.owari ? 1500 : 2600);
+  }
+  function shoubu(kachi) {
+    const f = O.owari, t = torare.slice(), g = ++han; clearTimeout(ct); yomi.stop(); if (kachi) { machiAtta.forEach((n) => { if (!S.atta.includes(n)) S.atta.push(n); }); hozon(); OTO.nari('kin'); } else OTO.nari('hi'); machiAtta = [];
+    const d = document.createElement('div'); d.className = 'hanko ' + (kachi ? 'k' : 'm'); d.innerHTML = '<b>' + (kachi ? '勝' : '惜') + '</b>'; Z().append(d); setTimeout(() => { if (g !== han) return; O = {}; f(kachi, t); }, F_() ? 60 : 2000);
   }
   let machiAtta = [];
   function nai() {
@@ -800,30 +1068,31 @@ const tori = (() => {
     uke = false; yomi.stop(); mae = p; ban++; OTO.nari('suzu'); moji('そう。場にない歌だった', false); const g = han; setTimeout(() => { if (g !== han) return; if (ban < jun.length) yomu(g, false); else owari(); }, 1300);
   }
   function tottaEgaku() {
-    const z = $('#totta');
+    if (O.aite) { const k = (q, a, n) => { Z().querySelector(q + ' em').innerHTML = Array.from({ length: O.aite.saki }, (_, i) => '<s class="' + (i < n ? 'on' : '') + '">' + (a[i] ? esc(a[i].kim[0]) : '') + '</s>').join(''); }; k('.me', totta.slice().reverse(), jibun); k('.te', torare, teki); return; }
+    const z = $('#totta'); if (!z) return;
     z.innerHTML = '<span class="tl">' + (totta.length ? 'とった札<br>おすと上の句' : 'とった札は<br>ここにならぶ') + '</span>' + totta.map((p) => '<button class="mini" data-n="' + p.n + '"><img src="' + e3(p.n) + '" alt=""><b>' + esc(p.kim) + '</b></button>').join('');
     z.querySelectorAll('.mini').forEach((f) => { f.onclick = () => uraMise(+f.dataset.n); });
   }
   function hintOn() {
     if (!uke) return; const p = jun[ban]; hint++;
-    const nokori = hai.map((h, i) => ({ h, i })).filter((x) => !x.h.sumi), f = (i) => $('#toriba').children[i];
+    const nokori = hai.map((h, i) => ({ h, i })).filter((x) => !x.h.sumi);
     if (hint === 1) return moji('下の句のはじめは「' + p.sk.split(' ').join('').slice(0, 3) + '」', false);
     if (hint === 2 && nokori.length > 3) {
       const nokosu = mazeru(nokori.filter((x) => x.h.p !== p)).slice(0, 2).map((x) => x.i);
-      nokori.forEach((x) => { if (x.h.p !== p && !nokosu.includes(x.i)) f(x.i).classList.add('usui'); });
+      nokori.forEach((x) => { if (x.h.p !== p && !nokosu.includes(x.i)) fudaE(x.i).classList.add('usui'); });
       return moji('この3まいの中にあるよ', false);
     }
-    f(nokori.find((x) => x.h.p === p).i).classList.add('hikari'); moji('ひかっている札だよ', false);
+    fudaE(nokori.find((x) => x.h.p === p).i).classList.add('hikari'); moji('ひかっている札だよ', false);
   }
   function owari() {
     yomi.stop();
     if (O.owari) { machiAtta.forEach((n) => { if (!S.atta.includes(n)) S.atta.push(n); }); machiAtta = []; hozon(); const f = O.owari; O = {}; return f(); }
-    Z().innerHTML = '<div class="kekka"><img src="img/hito/tori.webp" alt=""><div class="big">20まい ぜんぶ とれた！</div><div>歌人帖　' + S.atta.length + ' / 100人</div>' +
-      (machigai ? '<div class="s">べつの札にふれたのは ' + machigai + '回</div>' : '<div class="s">一度もまちがえずに とれた</div>') +
-      '<div class="row naka"><button class="btn main" id="oMou">もういちど</button><button class="btn" id="oIro">色をかえる</button><button class="btn" id="oHome">' + (O.modoru2 ? 'もどる' : 'トップへ') + '</button></div></div><div id="totta" class="hiro"></div>';
-    tottaEgaku(); $('#oMou').onclick = () => start(iro, O.modoru2); $('#oIro').onclick = () => home.iro('tori'); $('#oHome').onclick = O.modoru || home.show; window.scrollTo(0, 0);
+    const M = O.modoru2; heya(Z(), { e: 'h01', t: '札取り', tag: '<span class="tag c-' + iro + '">' + iro + '</span>', modoru: O.modoru || home.show, naka: '<div class="kekka"><img src="img/hito/tori.webp" alt=""><div class="big">20まい ぜんぶ とれた！</div>' +
+      '<div class="s">' + (machigai ? 'べつの札にふれたのは ' + machigai + '回' : '一度もまちがえずに とれた') + '</div>' +
+      '<div class="row naka"><button class="btn main" id="oMou">もういちど</button><button class="btn" id="oIro">' + (M ? '国へ もどる' : '色をかえる') + '</button><button class="btn" id="oHome">トップへ</button></div></div><div class="lab">とった札　<small>おすと 上の句が見える</small></div><div id="totta" class="hiro"></div>' });
+    tottaEgaku(); $('#oMou').onclick = () => start(iro, M); $('#oIro').onclick = M || (() => home.iro('tori')); $('#oHome').onclick = home.show; window.scrollTo(0, 0);
   }
-  return { start, asobu(o) { machiAtta = []; asobu(o); }, _t: { get kara() { return O.kara; }, get p() { return jun && jun[ban]; }, get uke() { return uke; }, get ban() { return ban; } } };
+  return { start, asobu(o) { machiAtta = []; asobu(o); }, tojiru() { han++; clearTimeout(ct); uke = false; }, _t: { get kara() { return O.kara; }, get aite() { return O.aite; }, get p() { return jun && jun[ban]; }, get uke() { return uke; }, get ban() { return ban; }, get jibun() { return jibun; }, get teki() { return teki; } } };
 })();
 
 /* 04b_hyaku.js */
@@ -848,10 +1117,10 @@ const hyaku = (() => {
   function start() {
     han++; dan = ''; yomi.stop(); document.body.classList.remove('koi'); MUS.stop(); const m = tsuzuki().hyaku;
     const w = [100, 50, 25].filter((n) => n === 25 || haba(n) >= 44); if (!w.includes(S.hw)) S.hw = w[0]; if (S.ha === undefined) S.ha = 60;
-    Z().innerHTML = '<div class="h1"><button class="back">← もどる</button>百首の札取り</div><div class="panel">' + (m ? '<button class="btn main tsuzuki" id="hyT">つづきから<span class="s">のこり ' + (m.jun.length + m.ato.reduce((a, x) => a + x.length, 0)) + 'まい</span></button><div class="lab">はじめから する</div>' : '') +
-      '<p>百首ぜんぶを 取る。20分くらい かかるので、とちゅうで やめてもよい。</p>' + (w.length > 1 ? '<div class="lab">ならべる札</div><div class="row" data-g="hw">' + w.map((n) => '<button class="pill" data-v="' + n + '">' + (n === 100 ? '100まい' : n + 'まいずつ') + '</button>').join('') + '</div>' : '') +
-      '<div class="lab">おぼえる時間</div><div class="row" data-g="ha"><button class="pill" data-v="0">なし</button><button class="pill" data-v="60">1分</button><button class="pill" data-v="180">3分</button></div>' + yomikata('', '<button class="btn' + (m ? '' : ' main') + ' hajime" id="hyG">はじめる</button>') + '</div>';
-    Z().querySelector('.back').onclick = home.show; erabiTsunagu(Z()); if (m) $('#hyT').onclick = () => { T = tsuzuki().hyaku || m; wakeru(w[0]); hirogeru(0); }; $('#hyG').onclick = hajime; mise('hyaku');
+    heya(Z(), { e: 'h01', t: '百首の札取り', k: 'hyaku', modoru: () => home.iro('tori'), naka: (m ? '<button class="btn main tsuzuki" id="hyT">つづきから<span class="s">のこり ' + (m.jun.length + m.ato.reduce((a, x) => a + x.length, 0)) + 'まい</span></button><div class="lab">はじめから する</div>' : '') +
+      (w.length > 1 ? '<div class="lab">ならべる札</div><div class="row" data-g="hw">' + w.map((n) => '<button class="pill" data-v="' + n + '">' + (n === 100 ? '100まい' : n + 'まいずつ') + '</button>').join('') + '</div>' : '') +
+      komaka('こまかく きめる', '<div class="lab">おぼえる時間</div><div class="row" data-g="ha"><button class="pill" data-v="0">なし</button><button class="pill" data-v="60">1分</button><button class="pill" data-v="180">3分</button></div>' + yomikata()) + '<button class="btn' + (m ? '' : ' main') + ' hajime" id="hyG">はじめる</button>' });
+    erabiTsunagu(Z()); if (m) $('#hyT').onclick = () => { T = tsuzuki().hyaku || m; wakeru(w[0]); hirogeru(0); }; $('#hyG').onclick = hajime; mise('hyaku');
   }
   function hajime() { const a = mazeru(FUDA).map((p) => p.n); T = { ato: [], ba: [], jun: [], mi: 0, oso: {} }; for (let i = 0; i < 100; i += S.hw) T.ato.push(a.slice(i, i + S.hw)); kubaru(); hirogeru(S.ha); }
   function wakeru(n) { if (T.ba.length <= n) return; const a = mazeru([...T.jun, ...T.ato.flat()]); T.ato = []; for (let i = 0; i < a.length; i += n) T.ato.push(a.slice(i, i + n)); if (T.ato.length) kubaru(); }
@@ -859,7 +1128,7 @@ const hyaku = (() => {
   function shimau() { shimauTsuzuki('hyaku', T); }
   function hirogeru(byou) {
     const g = ++han; yomi.stop(); uke = false;
-    Z().innerHTML = '<div class="bar"><button class="back">ひと休み</button><div class="kiku1"><span class="mark"></span><span class="txt" id="hyTxt"></span></div><button class="pill" id="hyH">ヒント</button><button class="pill" id="hyM">もういちど</button><span class="nokori" id="hyN"></span></div><div class="ba" id="hyB"></div>';
+    Z().innerHTML = '<div class="yukaB"></div><div class="bar"><button class="back">ひと休み</button><div class="kiku1"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span class="txt" id="hyTxt"></span></div><button class="pill" id="hyH">ヒント</button><button class="pill" id="hyM">もういちど</button><span class="nokori" id="hyN"></span></div><div class="ba" id="hyB"></div>';
     $('#hyB').innerHTML = T.ba.map((n) => '<button class="fuda' + (T.jun.includes(n) ? '' : ' nashi') + '" data-n="' + n + '">' + torifuda(FUDA[n - 1]) + '</button>').join('');
     $('#hyB').querySelectorAll('.fuda').forEach((f) => { f.onpointerdown = () => tap(+f.dataset.n, f); });
     Z().querySelector('.back').onclick = yasumu; $('#hyM').onclick = () => { if (uke) yomu(true); }; mise('hyaku'); kazu(); okinaoshi();
@@ -886,15 +1155,15 @@ const hyaku = (() => {
     if (!uke || Date.now() < yasumi) return; const p = FUDA[T.jun[0] - 1];
     if (n !== p.n) { T.mi++; T.oso[p.n] = (T.oso[p.n] || 0) + 8; yasumi = Date.now() + (window.__fast ? 0 : 1200); OTO.nari('kobu'); moji('お手つき。ひと呼吸 おこう', false); el.classList.remove('buru'); void el.offsetWidth; el.classList.add('buru'); return; }
     uke = false; yomi.stop(); el.classList.add('tora'); setTimeout(() => el.classList.add('nashi'), 460); OTO.nari('taiko'); OTO.koto(OTO.dan(5 + nokori() % 5), 0.25, 0.06);
-    const k = imaKimari(p, T.jun.map((x) => FUDA[x - 1])); T.oso[p.n] = (T.oso[p.n] || 0) + (Date.now() - t0) / 1000 + hint * 8; T.jun.shift(); T.mae = p.n; atta(p.n); shimau(); kazu();
+    const k = imaKimari(p, T.jun.map((x) => FUDA[x - 1])); T.oso[p.n] = (T.oso[p.n] || 0) + (Date.now() - t0) / 1000 + hint * 8; T.jun.shift(); T.mae = p.n; atta(p.n, !hint && !yomi.osoi); shimau(); kazu();
     document.querySelectorAll('#hyB .fuda').forEach((f) => f.classList.remove('hikari')); moji('とれた！　' + p.a + '　決まり字は「' + k + '」', false);
     const g = han; setTimeout(() => { if (g !== han) return; if (T.jun.length) return yomu(false); if (!T.ato.length) return owari(); kubaru(); hirogeru(S.ha); }, window.__fast ? 60 : S.kai === 1 ? 1100 : 2000);
   }
   function hintOn() { if (!uke) return; const p = FUDA[T.jun[0] - 1]; hint++; if (hint === 1) return moji('下の句のはじめは「' + p.sk.split(' ').join('').slice(0, 3) + '」', false); $('#hyB .fuda[data-n="' + p.n + '"]').classList.add('hikari'); moji('ひかっている札だよ', false); }
   function owari() {
     yomi.stop(); dan = ''; shimauTsuzuki('hyaku', null); const O = Object.keys(T.oso).map(Number).sort((a, b) => T.oso[b] - T.oso[a]).slice(0, 10).map((n) => FUDA[n - 1]);
-    Z().innerHTML = '<div class="kekka"><img src="img/hito/tori.webp" alt=""><div class="big">百首 ぜんぶ とれた！</div><div class="s">' + (T.mi ? 'お手つきは ' + T.mi + '回' : 'お手つきなしで とれた') + '</div><div class="lab">時間が かかった10まい</div><div class="toriuta">' + O.map((p) => '<button data-n="' + p.n + '"><b>' + esc(p.kim) + '</b>' + esc(kanaOf(p).slice(p.kim.length, 7)) + '…</button>').join('') + '</div>' +
-      '<div class="row naka"><button class="btn main" id="hyO">この10まいを もう一度</button><button class="btn" id="hyA">百首に もどる</button><button class="btn" id="hyZ">トップへ</button></div></div>'; mise('hyaku'); window.scrollTo(0, 0);
+    heya(Z(), { e: 'h01', t: '百首の札取り', naka: '<div class="kekka"><img src="img/hito/tori.webp" alt=""><div class="big">百首 ぜんぶ とれた！</div><div class="s">' + (T.mi ? 'お手つきは ' + T.mi + '回' : 'お手つきなしで とれた') + '</div><div class="lab">時間が かかった10まい</div><div class="toriuta">' + O.map((p) => '<button data-n="' + p.n + '"><b>' + esc(p.kim) + '</b>' + esc(kanaOf(p).slice(p.kim.length, 7)) + '…</button>').join('') + '</div>' +
+      '<div class="row naka"><button class="btn main" id="hyO">この10まいを もう一度</button><button class="btn" id="hyA">百首に もどる</button><button class="btn" id="hyZ">トップへ</button></div></div>' }); mise('hyaku'); window.scrollTo(0, 0);
     Z().querySelectorAll('.toriuta button').forEach((b) => { b.onclick = () => uraMise(+b.dataset.n); }); $('#hyA').onclick = start; $('#hyZ').onclick = home.show;
     $('#hyO').onclick = () => tori.asobu({ iro: '青', ba: O, yomu: mazeru(O), modoru: start, owari: () => { start(); modal('<div class="h">10まい とれた！</div><p>もう、すぐに 手がのびるはず。</p>'); } });
   }
@@ -911,11 +1180,9 @@ const taisen = (() => {
   const ryou = (t) => { moji(0, t); moji(1, t); };
   function start(i) {
     han++; yomi.stop(); iro = i;
-    Z().innerHTML = '<div class="h1"><button class="back">← もどる</button>たいせんの間　<span class="tag c-' + i + '">' + i + 'の札</span></div><div class="panel">' +
-      '<p>タブレットを つくえに平らに置いて、2人で向かい合おう。<br>手前の10枚が自分の陣、奥の10枚が相手の陣。横に5枚ずつ、2段にならぶよ。</p>' +
-      '<div class="lab">ルール</div><div class="row" data-g="rule"><button class="pill" data-v="seishiki">正式<small>自分の陣が先になくなれば勝ち</small></button><button class="pill" data-v="kantan">かんたん<small>多くとれば勝ち</small></button></div>' +
-      yomikata('', '<div class="lab">おぼえる時間</div><div class="row" data-g="anki"><button class="pill" data-v="0">なし</button><button class="pill" data-v="30">30秒</button><button class="pill" data-v="60">1分</button></div><button class="btn main" id="xGo">たいせんを はじめる</button>') + '</div>';
-    Z().querySelector('.back').onclick = home.show; erabiTsunagu(Z()); $('#xGo').onclick = hajime; mise('taisen');
+    heya(Z(), { e: 'h03', t: 'たいせんの間', tag: '<span class="tag c-' + i + '">' + i + 'の札</span>', k: 'taisen', modoru: () => home.iro('taisen'), naka: '<div class="lab">ルール</div><div class="row" data-g="rule"><button class="pill" data-v="seishiki">正式<small>自分の陣が先になくなれば勝ち</small></button><button class="pill" data-v="kantan">かんたん<small>多くとれば勝ち</small></button></div>' +
+      komaka('こまかく きめる', yomikata('', '<div class="lab">おぼえる時間</div><div class="row" data-g="anki"><button class="pill" data-v="0">なし</button><button class="pill" data-v="30">30秒</button><button class="pill" data-v="60">1分</button></div>')) + '<button class="btn main" id="xGo">たいせんを はじめる</button>' });
+    erabiTsunagu(Z()); $('#xGo').onclick = hajime; mise('taisen');
   }
   function hajime() {
     const g = ++han, m = mazeru(FUDA.filter((p) => p.iro === iro));
@@ -1023,13 +1290,12 @@ const meijin = (() => {
   function start() {
     han++; dan = ''; yomi.stop(); clearTimeout(cpuT); document.body.classList.remove('koi', 'dainari'); MUS.stop(); const m = tsuzuki().meijin, w = okeru() ? [25, 10] : [10];
     if (!AITE[S.mj]) S.mj = 'koto'; if (!w.includes(S.mm)) S.mm = 10; if (S.ma === undefined) S.ma = 60; if (!S.ms) S.ms = 'yomi';
-    Z().innerHTML = '<div class="h1"><button class="back">← もどる</button>名人戦</div><div class="panel">' + (m && !w.includes(m.mai) ? '<p class="tsuzukiN">25まいの対局の つづきは、タブレットやパソコンで できる。ここで新しく はじめると、その対局は 終わりになる。</p>' : m ? '<button class="btn main tsuzuki" id="mjT">つづきから<span class="s">' + AITE[m.aite].na + 'と　自分 ' + m.jin[0].filter(Boolean).length + 'まい・相手 ' + m.jin[1].filter(Boolean).length + 'まい</span></button><div class="lab">はじめから する</div>' : '') +
-      '<p><b>自分の陣の札が 先になくなれば 勝ち。</b><br>場にない歌（空札）も 読まれる。空札のときは、どの札にも さわらない。<br>相手の陣の札を取るか、相手がお手つきをすると、自分の札を1まい 送れる。自分がお手つきをすると、1まい もらう。</p>' +
+    heya(Z(), { e: 'h04', t: '名人戦', k: 'meijin', modoru: () => home.iro('taisen'), naka: (m && !w.includes(m.mai) ? '<p class="tsuzukiN">25まいの対局の つづきは、タブレットやパソコンで できる。ここで新しく はじめると、その対局は 終わりになる。</p>' : m ? '<button class="btn main tsuzuki" id="mjT">つづきから<span class="s">' + AITE[m.aite].na + 'と　自分 ' + m.jin[0].filter(Boolean).length + 'まい・相手 ' + m.jin[1].filter(Boolean).length + 'まい</span></button><div class="lab">はじめから する</div>' : '') +
       '<div class="lab">相手</div><div class="aiteG" data-g="mj">' + Object.keys(AITE).map((k) => '<button class="pill" data-v="' + k + '"><img src="' + AITE[k].e + '" alt=""><b>' + AITE[k].na + '</b><small>' + AITE[k].s + '</small></button>').join('') + '</div>' +
       (w.length > 1 ? '<div class="lab">それぞれの陣の札</div><div class="row" data-g="mm"><button class="pill" data-v="10">10まい<small>10分くらい</small></button><button class="pill" data-v="25">25まい<small>正式・20分くらい</small></button></div>' : '') +
-      '<div class="lab">おぼえる時間（札の ならびかえも できる）</div><div class="row" data-g="ma"><button class="pill" data-v="60">1分</button><button class="pill" data-v="180">3分</button><button class="pill" data-v="900">15分<small>正式</small></button></div>' +
-      '<div class="lab">相手の札の むき</div><div class="row" data-g="ms"><button class="pill" data-v="yomi">読みやすい</button><button class="pill" data-v="saka">さかさ<small>正式</small></button></div>' + yomikata('', '<button class="btn' + (m ? '' : ' main') + ' hajime" id="mjG">はじめる</button>') + '</div>';
-    Z().querySelector('.back').onclick = home.show; erabiTsunagu(Z()); if ($('#mjT')) $('#mjT').onclick = () => { T = tsuzuki().meijin || m; hirogeru(0); }; $('#mjG').onclick = hajime; mise('meijin');
+      komaka('こまかく きめる', '<div class="lab">おぼえる時間（札の ならびかえも できる）</div><div class="row" data-g="ma"><button class="pill" data-v="60">1分</button><button class="pill" data-v="180">3分</button><button class="pill" data-v="900">15分<small>正式</small></button></div>' +
+      '<div class="lab">相手の札の むき</div><div class="row" data-g="ms"><button class="pill" data-v="yomi">読みやすい</button><button class="pill" data-v="saka">さかさ<small>正式</small></button></div>' + yomikata()) + '<button class="btn' + (m ? '' : ' main') + ' hajime" id="mjG">はじめる</button>' });
+    erabiTsunagu(Z()); if ($('#mjT')) $('#mjT').onclick = () => { T = tsuzuki().meijin || m; hirogeru(0); }; $('#mjG').onclick = hajime; mise('meijin');
   }
   function hajime() {
     const a = mazeru(FUDA).map((p) => p.n), m = S.mm, d = m === 25 ? 3 : 2, c = m === 25 ? 11 : 6, basho = []; T = { mai: m, aite: S.mj, saka: S.ms, jin: [], jun: [], mae: 0, oku: 0, yonda: 0, mi: 0 };
@@ -1040,7 +1306,7 @@ const meijin = (() => {
   function shimau() { shimauTsuzuki('meijin', T); }
   function hirogeru(byou) {
     const g = ++han, A = AITE[T.aite]; yomi.stop(); clearTimeout(cpuT); uke = false; erabi = -1; document.body.classList.add('dainari');
-    Z().innerHTML = '<div class="mj' + (T.saka === 'saka' ? ' saka' : '') + '"><div class="bar"><button class="back">ひと休み</button><div class="kiku1"><span class="mark"></span><span class="txt" id="mjTxt"></span></div><button class="pill" id="mjH">もう はじめる</button><span class="nokori" id="mjN"></span></div><div class="mjD"><div class="mjA"><img src="' + A.e + '" alt=""><b>' + A.na + '</b><span class="kz" id="mjK1"></span><hr><span class="kz" id="mjK0"></span><b>自分</b></div><div class="mjB"><div class="ba" id="mj1"></div><div class="mjS"></div><div class="ba" id="mj0"></div></div></div></div>';
+    Z().innerHTML = '<div class="mj' + (T.saka === 'saka' ? ' saka' : '') + '"><div class="bar"><button class="back">ひと休み</button><div class="kiku1"><span class="mark"><i></i><i></i><i></i><i></i><i></i></span><span class="txt" id="mjTxt"></span></div><button class="pill" id="mjH">もう はじめる</button><span class="nokori" id="mjN"></span></div><div class="mjD"><div class="mjA"><img src="' + A.e + '" alt=""><b>' + A.na + '</b><span class="kz" id="mjK1"></span><hr><span class="kz" id="mjK0"></span><b>自分</b></div><div class="mjB"><div class="ba" id="mj1"></div><div class="mjS"></div><div class="ba" id="mj0"></div></div></div></div>';
     Z().querySelector('.back').onclick = yasumu; mise('meijin'); egaku(); const b = $('#mjH');
     const saki = () => { b.style.display = 'none'; erabi = -1; if (T.oku) return okuruMatsu(); if (shoubu()) return owari(); dan = 'yomu'; egaku(); yomu(); };
     if (!byou || F_()) return saki();
@@ -1087,8 +1353,8 @@ const meijin = (() => {
     if (te[0]) return; te[0] = 1; T.mi++; OTO.nari('kobu'); moji(j < 0 ? 'お手つき。この歌は 場にない（空札）' : 'お手つき。札は むこうの陣に ある', false); if (j < 0) { const g = han; ato(g, 1500, () => { if (uke) kimaru(-1); }); }
   }
   function kimaru(w) {
-    uke = false; clearTimeout(cpuT); yomi.stop(); const g = han, n = T.jun[0], p = F(n), j = jinOf(n), A = AITE[T.aite], kim = imaKimari(p, T.jun.map(F)), el = Z().querySelector('.fuda[data-n="' + n + '"]');
-    T.jun.shift(); T.mae = n; T.yonda++; if (w >= 0) T.jin[j][T.jin[j].indexOf(n)] = 0; if (w === 0) atta(n);
+    const yomiO = yomi.osoi; uke = false; clearTimeout(cpuT); yomi.stop(); const g = han, n = T.jun[0], p = F(n), j = jinOf(n), A = AITE[T.aite], kim = imaKimari(p, T.jun.map(F)), el = Z().querySelector('.fuda[data-n="' + n + '"]');
+    T.jun.shift(); T.mae = n; T.yonda++; if (w >= 0) T.jin[j][T.jin[j].indexOf(n)] = 0; if (w === 0) atta(n, !yomiO);
     let sa = (w === 0 && j === 1 ? 1 : 0) + te[1] - (w === 1 && j === 0 ? 1 : 0) - te[0], kita = []; // ＋なら自分が送る
     for (; sa < 0 && kazu(1); sa++) { const x = mazeru(T.jin[1].filter(Boolean))[0]; kita.push(x); utsusu(1, x); } T.oku = sa > 0 && kazu(0) ? Math.min(sa, kazu(0)) : 0;
     dan = 'aida'; shimau(); if (el && w >= 0) el.classList.add(w ? 'aiteT' : 'jibunT'); if (w === 0) { OTO.nari('taiko'); OTO.koto(OTO.dan(5 + T.yonda % 5), 0.25, 0.06); } else if (w === 1) OTO.nari('ki'); else OTO.nari('suzu');
@@ -1102,7 +1368,7 @@ const meijin = (() => {
   const shoubu = () => !kazu(0) || !kazu(1) || !T.jun.length;
   function owari() {
     dan = ''; yomi.stop(); shimauTsuzuki('meijin', null); document.body.classList.remove('dainari'); const A = AITE[T.aite], k = kazu(0) < kazu(1); if (k) OTO.nari('kin');
-    Z().innerHTML = '<div class="kekka"><img src="' + A.e + '" alt=""><div class="big">' + (k ? '勝ち！' : A.na + 'の 勝ち') + '</div><p class="hitokoto">' + A.na + '「' + (k ? A.kati : A.make) + '」</p><div class="s">自分の のこり ' + kazu(0) + 'まい・相手の のこり ' + kazu(1) + 'まい' + (T.mi ? '　お手つき ' + T.mi + '回' : '　お手つきなし') + '</div><div class="row naka"><button class="btn main" id="mjM">もう一番</button><button class="btn" id="mjZ">トップへ</button></div></div>';
+    heya(Z(), { e: 'h04', t: '名人戦', naka: '<div class="kekka"><img src="' + A.e + '" alt=""><div class="big">' + (k ? '勝ち！' : A.na + 'の 勝ち') + '</div><p class="hitokoto">' + A.na + '「' + (k ? A.kati : A.make) + '」</p><div class="s">自分の のこり ' + kazu(0) + 'まい・相手の のこり ' + kazu(1) + 'まい' + (T.mi ? '　お手つき ' + T.mi + '回' : '　お手つきなし') + '</div><div class="row naka"><button class="btn main" id="mjM">もう一番</button><button class="btn" id="mjZ">トップへ</button></div></div>' });
     mise('meijin'); window.scrollTo(0, 0); $('#mjM').onclick = start; $('#mjZ').onclick = home.show;
   }
   return { start, tojiru: () => { han++; dan = ''; uke = false; clearTimeout(cpuT); }, _t: { get T() { return T; }, get dan() { return dan; }, get uke() { return uke; }, get n() { return T.jun[0]; }, jinOf } };
@@ -1116,11 +1382,10 @@ const chaya = (() => {
   const Z = () => $('#scr-chaya');
   function start() {
     han++;
-    Z().innerHTML = '<div class="h1"><button class="back">← もどる</button>かるた茶屋</div><div class="panel"><p><b>殿</b>＝もらえる　<b>坊主</b>＝手札をぜんぶ場に出す　<b>姫</b>＝場の札をぜんぶもらう（場になければ、もう1回めくる）</p>' +
-      '<div class="lab">人数</div><div class="row" data-g="nin">' + [2, 3, 4, 5, 6].map((n) => '<button class="pill" data-v="' + n + '">' + n + '人</button>').join('') + '</div>' +
+    heya(Z(), { e: 'h02', t: 'かるた茶屋', tag: '<span class="tag">坊主めくり</span>', k: 'chaya', naka: '<div class="lab">人数</div><div class="row" data-g="nin">' + [2, 3, 4, 5, 6].map((n) => '<button class="pill" data-v="' + n + '">' + n + '人</button>').join('') + '</div>' +
       '<div class="lab">つかう札</div><div class="row" data-g="mai"><button class="pill" data-v="30">30まい<small>5分くらい</small></button><button class="pill" data-v="50">50まい</button><button class="pill" data-v="100">100まい<small>ぜんぶ</small></button></div>' +
-      '<div class="lab">蝉丸が出たら</div><div class="row" data-g="semi"><button class="pill" data-v="bo">坊主と同じ</button><button class="pill" data-v="to">殿と同じ</button></div><button class="btn main" id="cGo">はじめる</button></div>';
-    Z().querySelector('.back').onclick = home.show; erabiTsunagu(Z()); $('#cGo').onclick = hajime; mise('chaya');
+      komaka('こまかく きめる', '<div class="lab">蝉丸が出たら</div><div class="row" data-g="semi"><button class="pill" data-v="bo">坊主と同じ</button><button class="pill" data-v="to">殿と同じ</button></div>') + '<button class="btn main" id="cGo">はじめる</button>' });
+    erabiTsunagu(Z()); $('#cGo').onclick = hajime; mise('chaya');
   }
   function kubaru() {
     if (S.mai === 100) return mazeru(FUDA);
@@ -1129,13 +1394,13 @@ const chaya = (() => {
   }
   function hajime() {
     han++; yama = kubaru(); ba = []; te = Array.from({ length: S.nin }, () => []); ban = 0; saigo = null; ugoki = false;
-    Z().innerHTML = '<div class="bar"><button class="back">← もどる</button><div class="kotoba" id="cK"></div></div><div class="cha"><button class="yama" id="cY"><span id="cN"></span></button><div class="omote" id="cO"></div><div class="suteba" id="cB"></div></div><div class="seki" id="cS"></div>';
-    Z().querySelector('.back').onclick = () => { han++; home.show(); }; $('#cY').onclick = mekuru; egaku(); $('#cK').textContent = NAMAE[0][0] + 'の番。山の札をめくろう'; mise('chaya');
+    Z().innerHTML = '<div class="yukaB mou"></div><div class="bar"><button class="back">← もどる</button><div class="kotoba" id="cK"></div></div><div class="cha"><button class="yama" id="cY"><span id="cN"></span></button><div class="omote" id="cO"></div><div class="suteba" id="cB"></div></div><div class="seki" id="cS"></div>';
+    Z().querySelector('.back').onclick = () => { start(); }; $('#cY').onclick = mekuru; egaku(); $('#cK').textContent = NAMAE[0][0] + 'の番。山の札をめくろう'; mise('chaya');
   }
   function egaku() {
     $('#cN').textContent = yama.length ? 'のこり ' + yama.length : 'おわり';
-    $('#cO').innerHTML = saigo ? '<div class="efuda c2-' + shu(saigo) + '"><img src="' + e3(saigo.n) + '" alt="" onerror="this.style.visibility=\'hidden\'"><b>' + esc(saigo.a) + '</b><i>' + esc(saigo.kami) + '</i></div>' : '';
-    $('#cB').innerHTML = '<b>場の札</b><span>' + ba.length + '</span>まい';
+    $('#cO').innerHTML = saigo ? '<div class="efuda c2-' + shu(saigo) + '"><em>' + { to: '殿', hi: '姫', bo: '坊主' }[shu(saigo)] + '</em><img src="' + e3(saigo.n) + '" alt="" onerror="this.style.visibility=\'hidden\'"><b>' + esc(saigo.a) + '</b><i>' + esc(saigo.kami) + '</i></div>' : '';
+    $('#cB').innerHTML = '<b>場の札</b><div class="kasane">' + Array.from({ length: Math.min(7, Math.ceil(ba.length / 2)) }, (_, i) => '<i style="--r:' + ((i * 47) % 50 - 25) + 'deg"></i>').join('') + '</div><p><span>' + ba.length + '</span>まい</p>';
     $('#cS').innerHTML = te.map((t, i) => '<div class="hito' + (i === ban && yama.length ? ' on' : '') + '" style="--c:' + NAMAE[i][1] + '"><b>' + NAMAE[i][0] + '</b><span>' + t.length + '</span>まい</div>').join('');
   }
   const shu = (p) => p.t === 'せ' ? (S.semi === 'bo' ? 'bo' : 'to') : { と: 'to', ひ: 'hi', ぼ: 'bo' }[p.t];
@@ -1163,20 +1428,20 @@ const kajin = (() => {
   let iro = '全'; const f3 = (n) => ('00' + n).slice(-3);
   function show(saigo) {
     const z = $('#scr-kajin'); document.body.classList.remove('koi'); MUS.play('yane'); if (saigo === true) iro = '全';
-    z.innerHTML = '<div class="h1"><button class="back">← もどる</button>歌人帖　<small>' + S.atta.length + ' / 100人</small></div><div class="row" id="kI">' + ['全', ...IRO].map((i) => '<button class="pill' + (i === iro ? ' on' : '') + '" data-i="' + i + '">' + (i === '全' ? 'ぜんぶ' : i) + '</button>').join('') + '</div><div id="kgrid"></div>';
+    z.innerHTML = '<div class="heya"><img class="hE" src="' + heyaE('h05') + '" alt=""><div class="hT"><button class="back">← もどる</button><b>歌人帖</b><span class="tag">' + S.atta.length + ' / 100人</span>' + (S.atta.length ? '<span class="tag kinT">金の札 ' + S.atta.filter((n) => S.mi[n]).length + '</span>' : '') + '</div><div class="row" id="kI">' + ['全', ...IRO].map((i) => '<button class="pill' + (i === iro ? ' on' : '') + '" data-i="' + i + '">' + (i === '全' ? 'ぜんぶ' : i) + '</button>').join('') + '</div><div id="kgrid"></div></div>';
     z.querySelector('.back').onclick = home.show;
     z.querySelectorAll('#kI .pill').forEach((b) => { b.onclick = () => { iro = b.dataset.i; z.querySelectorAll('#kI .pill').forEach((x) => x.classList.toggle('on', x === b)); narabu(); }; });
     narabu(); mise('kajin'); if (saigo === true) shiroi();
   }
   function narabu() {
-    $('#kgrid').innerHTML = FUDA.filter((p) => iro === '全' || p.iro === iro).map((p) => { const ok = S.atta.includes(p.n); return '<button class="kcard' + (ok ? '' : ' mada') + '" data-n="' + p.n + '"><img src="' + e3(p.n) + '" alt="" loading="lazy"><span class="iro c-' + p.iro + '"></span><b>' + (ok ? esc(p.a) : '？') + '</b></button>'; }).join('') + (iro === '全' && mono.M.fin ? '<button class="kcard shiroi" data-n="0"><b>つぎの歌</b></button>' : '');
+    $('#kgrid').innerHTML = FUDA.filter((p) => iro === '全' || p.iro === iro).map((p) => { const ok = S.atta.includes(p.n); return '<button class="kcard' + (ok ? (S.mi[p.n] ? ' kin' : '') : ' mada') + '" data-n="' + p.n + '"><img src="' + e3(p.n) + '" alt="" loading="lazy"><span class="iro c-' + p.iro + '"></span><b>' + (ok ? esc(p.a) : '？') + '</b></button>'; }).join('') + (iro === '全' && mono.M.fin ? '<button class="kcard shiroi" data-n="0"><b>つぎの歌</b></button>' : '');
     document.querySelectorAll('#kgrid .kcard').forEach((c) => { c.onclick = () => (+c.dataset.n ? kuwashiku(+c.dataset.n) : shiroi()); });
   }
   const shiroi = () => modal('<div class="shiroP"><p>つぎの歌のために、<br>あけてあるページ。</p></div><p>五・七・五・七・七で、ノートに一首 書いてみよう。書けたら、<span style="display:inline-block">だれかに わたしてみよう。</span></p>');
   function kuwashiku(n) {
     const p = FUDA[n - 1];
     if (!S.atta.includes(n)) return modal('<div class="h">まだ ねむっている歌人</div><p>' + p.iro + 'の札で この歌をとると、目をさます。</p>');
-    modal((E_ARU.includes('k' + f3(n)) ? '<img class="kei" src="img/keshiki/' + f3(n) + '.webp" alt="歌の景色">' : '') + '<div class="kk"><img src="img/kajin/' + f3(n) + '.webp" alt=""><div><p class="kokoro">' + butaiRuby(p.h) + '</p>' + uraHtml(p) + (p.ho ? '<p class="honto"><b>本当の話</b>' + esc(p.ho) + '</p>' : '') + '<button class="btn" id="kY">歌をきく</button></div></div>', () => { $('#kY').onclick = () => yomi.nagasu([yomi.kami(p), yomi.shimo(p)]); });
+    modal((E_ARU.includes('k' + f3(n)) ? '<img class="kei" src="img/keshiki/' + f3(n) + '.webp" alt="歌の景色">' : '') + '<div class="kk"><img src="img/kajin/' + f3(n) + '.webp" alt=""><div><p class="kokoro">' + butaiRuby(p.h) + '</p>' + uraHtml(p) + (S.mi[n] ? '<p class="kinS">上の句の うちに 取れた札</p>' : '<p class="madaS">上の句の うちに 取ると、金の札になる。</p>') + (p.ho ? '<p class="honto"><b>本当の話</b>' + esc(p.ho) + '</p>' : '') + '<button class="btn" id="kY">歌をきく</button></div></div>', () => { $('#kY').onclick = () => yomi.nagasu([yomi.kami(p), yomi.shimo(p)]); });
   }
   return { show };
 })();
@@ -1440,6 +1705,74 @@ const butai = (() => {
   return { enjiru, daiE, tojiru() { if (R) { R.owari(); MUS.stop(0.4); } }, get _r() { return R; } };
 })();
 
+/* 07c_manabu.js */
+'use strict';
+const manabu = (() => {
+  let han = 0; const Z = () => $('#scr-manabu'), ji = (p) => p.kk.split(' ').join(''), saki = (p) => kuShimo(p)[0], F_ = () => !!window.__fast;
+  const ato = (g, ms) => new Promise((ok) => setTimeout(() => g === han && ok(), F_() ? 5 : ms));
+  function dai(e, t, modoru, ato2) {
+    const g = ++han; yomi.stop(); document.body.classList.add('koi'); MUS.play('asa');
+    Z().innerHTML = '<div class="heya mb"><img class="hE" src="' + e + '" alt=""><div class="hT"><button class="back">← もどる</button><b>' + t + '</b><span class="mbN"></span>' + (ato2 ? '<button class="usuB" id="mbT">とばす</button>' : '') + '</div><div class="mbD"></div><div class="mbH"><img alt=""><p></p><div class="mbB"></div></div></div>';
+    const saru = (f) => () => { han++; yomi.stop(); f(); }; Z().querySelector('.back').onclick = saru(modoru); if (ato2) $('#mbT').onclick = saru(ato2); mise('manabu'); return g;
+  }
+  const D = (h) => { Z().querySelector('.mbD').innerHTML = h; }, N = (i, n) => { Z().querySelector('.mbN').innerHTML = Array.from({ length: n }, (_, k) => '<s class="' + (k < i ? 'on' : '') + '"></s>').join(''); };
+  function hanasu(g, t, o) {
+    o = o || {}; const H = Z().querySelector('.mbH'), m = H.querySelector('img'), s = 'img/kao/' + (o.kao || 'oki_majime') + '.webp'; if (!m.src.endsWith(s)) m.src = s; H.querySelector('p').innerHTML = t; const B = H.querySelector('.mbB'); B.innerHTML = '';
+    return o.b ? new Promise((ok) => { const b = document.createElement('button'); b.className = 'btn main'; b.id = 'mbO'; b.textContent = o.b; b.onclick = () => { if (g !== han) return; b.onclick = null; B.innerHTML = ''; ok(); }; B.append(b); }) : null;
+  }
+  function toraseru(g, L, n, o) {
+    o = o || {}; const p = FUDA[n - 1]; D('<div class="mbF" style="--n:' + L.length + '">' + L.map((x) => '<button class="fuda" data-n="' + x + '">' + torifuda(FUDA[x - 1]) + '</button>').join('') + '</div>');
+    return new Promise((ok) => {
+      let sumi = false, osoi = !o.kami, mi = 0; const te = () => { mi++; hanasu(g, o.te || '「<b>' + esc(saki(p)) + '</b>」で 始まる札じゃ。', { kao: o.kao }); if (mi > 1) { const e = Z().querySelector('.fuda[data-n="' + n + '"]'); if (e) e.classList.add('hikari'); } };
+      Z().querySelectorAll('.fuda').forEach((f) => { f.onpointerdown = () => {
+        if (sumi || g !== han) return; if (+f.dataset.n !== n) { OTO.nari('kobu'); f.classList.remove('buru'); void f.offsetWidth; f.classList.add('buru'); return te(); }
+        sumi = true; yomi.stop(); OTO.nari('taiko'); OTO.koto(12, 0.25, 0.06); f.classList.add('totta'); ok(!osoi && !mi);
+      }; });
+      const L2 = o.kami ? [yomi.kami(p), async () => { osoi = true; }, yomi.shimo(p)] : [yomi.shimo(p)]; const yomu = () => yomi.nagasu(L2).then((z) => { if (z && !sumi && g === han) { te(); setTimeout(() => { if (!sumi && g === han) yomu(); }, F_() ? 400 : 2500); } }); yomu();
+    });
+  }
+  const musubi = (n, ima) => { const p = FUDA[n - 1]; return '<div class="mus' + (ima ? ' ima' : '') + '"><b>' + esc(p.kim) + '</b><i>' + esc(ji(p).slice(p.kim.length, kuKami(p)[0].length)) + '…</i><span>→</span>' + '<em class="fuda">' + torifuda(p) + '</em></div>'; };
+
+  function michi(tsugi, modoru) {
+    han++; yomi.stop(); document.body.classList.add('koi'); MUS.play('asa');
+    Z().innerHTML = '<div class="heya mb"><img class="hE" src="' + heyaE('h06') + '" alt=""><div class="hT"><button class="back">← もどる</button><b>どちらの道を 行く？</b></div><div class="mbM"><button data-v="haji"><img src="img/kao/koto_ureshii.webp" alt=""><b>はじめて 学ぶ道</b><span>百人一首を あまり知らない人へ。<br>歌の しくみから、少しずつ。</span><em>まず 翁と 3分の修行</em></button><button data-v="toru"><img src="img/kao/shu_yaru.webp" alt=""><b>力で 進む道</b><span>もう 札が取れる人へ。<br>国の歌人と、すぐに 勝負。</span><em>勝てば 国が ぜんぶ もどる</em></button></div><p class="mbS">道は、あとから いつでも かえられる。</p></div>';
+    Z().querySelector('.back').onclick = () => { han++; (modoru || home.show)(); };
+    Z().querySelectorAll('.mbM button').forEach((b) => { b.onclick = () => { S.michi = b.dataset.v; hozon(); if (S.michi === 'haji' && !shitteru('shugyo')) shugyo(tsugi, modoru); else { han++; tsugi(); } }; }); mise('manabu');
+  }
+
+  async function shugyo(tsugi, modoru) {
+    const owari = () => { oboeta('shugyo'); tsugi(); }, g = dai(heyaE('h06'), 'ときわ翁の 修行', modoru || home.show, owari), n = 6; N(0, n);
+    const p = FUDA[32], ku = (t, c) => '<div class="kuA ' + c + '"><small>' + (c === 'k' ? '上《かみ》の句' : '下《しも》の句').replace(/([上下])《(.+?)》/, '<ruby>$1<rt>$2</rt></ruby>') + '</small>' + t.split(' ').map((x) => '<span>' + esc(x) + '</span>').join('') + '</div>';
+    D('<div class="kuG">' + ku(p.kami, 'k') + ku(p.shimo, 's') + '</div>'); await hanasu(g, 'よう来た。歌は、<b>上の句</b>と <b>下の句</b>の 二つで できておる。', { b: '声を きく', kao: 'oki_warau' });
+    Z().querySelector('.kuA.k').classList.add('ima'); hanasu(g, '上の句……'); if (!(await yomi.nagasu([yomi.kami(p)]))) return; Z().querySelector('.kuA.k').classList.remove('ima'); Z().querySelector('.kuA.s').classList.add('ima'); hanasu(g, '下の句。'); if (!(await yomi.nagasu([yomi.shimo(p)]))) return;
+    N(1, n); D('<div class="kuG"><div class="yomiF"><small>読む札</small><img src="' + e3(33) + '" alt=""><p>' + esc(p.kami) + '<br>' + esc(p.shimo) + '</p></div><div class="yomiF"><small>取る札</small><span class="fuda oo">' + torifuda(p) + '</span></div></div>');
+    await hanasu(g, '読む人は、歌を ぜんぶ 読む。じゃが、<b>取る札には 下の句だけ</b>。右から たてに 読むのじゃ。', { b: 'さがしてみる' });
+    N(2, n); hanasu(g, '下の句を 読むぞ。<b>同じ字の札</b>に さわるのじゃ。'); await toraseru(g, mazeru([33, 2, 61]), 33);
+    hanasu(g, 'それじゃ！　……では、もっと 早く取る わざを 教えよう。', { kao: 'oki_warau' }); await ato(g, 2200);
+    N(3, n); D('<div class="musG">' + musubi(87, 1) + '</div>'); await hanasu(g, '百首の中に、<b>「む」で 始まる歌は 一つだけ</b>。だから「む」と 聞こえたら、下の句を 待たずに 取れる。これを <b>決まり字</b> という。', { b: 'やってみる' });
+    hanasu(g, '「<b>む</b>」と 聞こえたら……。'); const h = await toraseru(g, mazeru([87, 18, 57]), 87, { kami: 1, te: '「む」は、「<b>きりたちのぼる</b>」じゃ。' });
+    hanasu(g, h ? '上の句の うちに 取りおった！　それが <b>歌守の わざ</b>じゃ。' : 'よし。つぎは、<b>下の句の 前に</b> 取れるぞ。', { kao: 'oki_warau' }); await ato(g, 2600);
+    N(4, n); const san = [87, 18, 57]; D('<div class="musG">' + san.map((x) => musubi(x)).join('') + '</div>'); await hanasu(g, '三つ、おぼえてみよう。<b>む</b>は きり、<b>す</b>は ゆめ、<b>め</b>は くも。', { b: 'おぼえた' });
+    let kami = 0, i = 0; for (const x of mazeru(san)) { hanasu(g, ++i + 'つ目。よく 聞いて……。'); if (await toraseru(g, mazeru([...san, 70, 77]), x, { kami: 1 })) kami++; await ato(g, 1300); }
+    N(6, n); oboeta('shugyo'); D('<ol class="michiE"><li><b>歌を 知る</b><small>絵と声で 五首ずつ</small></li><li><b>札を 取る</b><small>五まいから 少しずつ</small></li><li><b>国の歌人と 一番</b><small>勝てば 国が もどる</small></li></ol>');
+    await hanasu(g, (kami ? '三つのうち <b>' + ['', '一つ', '二つ', '三つとも'][kami] + '</b>、上の句で 取れたな。' : '三つとも 取れたな。') + '　国では、この順に 進む。<b>行ってこい</b>。', { b: '五つの国へ', kao: 'oki_warau' }); han++; owari();
+  }
+
+  async function shiru(L, dai1, tsugi, modoru) {
+    const g = dai('img/keshiki/' + ('00' + L[0]).slice(-3) + '.webp', dai1, modoru, tsugi), n = L.length * 2; Z().firstChild.classList.add('boke'); let k = 0;
+    for (const x of L) {
+      const p = FUDA[x - 1], f = ('00' + x).slice(-3); N(k++, n); Z().querySelector('.hE').src = 'img/keshiki/' + f + '.webp';
+      D('<div class="utaD"><img class="utaE" src="img/keshiki/' + f + '.webp" alt=""><div class="utaT"><p class="k">' + kuHtml(kuKami(p), p.kim.length) + '</p><p class="s">' + kuHtml(kuShimo(p), 0) + '</p><p class="a">' + esc(p.a) + '</p></div></div>');
+      const e = Z().querySelector('.utaT'), yomu = async () => { const a = e.querySelector('.k'), b = e.querySelector('.s'); a.classList.add('ima'); b.classList.remove('ima'); if (!(await yomi.nagasu([yomi.kami(p)]))) return; a.classList.remove('ima'); b.classList.add('ima'); if (await yomi.nagasu([yomi.shimo(p)])) b.classList.remove('ima'); };
+      const w = hanasu(g, '<span class="kokoroS">' + butaiRuby(p.h) + '</span><span class="musS">「<b>' + esc(p.kim) + '</b>」と 聞こえたら「<b>' + esc(saki(p)) + '</b>」</span>', { b: k === L.length ? 'おぼえたか、ためす' : 'つぎの歌', kao: 'koto_futsuu' });
+      const m = document.createElement('button'); m.className = 'btn'; m.textContent = 'もう一度 きく'; m.onclick = yomu; Z().querySelector('.mbB').prepend(m); yomu(); await w; yomi.stop();
+    }
+    for (const x of mazeru(L)) { const p = FUDA[x - 1]; N(k++, n); Z().querySelector('.hE').src = 'img/keshiki/' + ('00' + x).slice(-3) + '.webp'; hanasu(g, '上の句を 読むよ。<b>つづきの札</b>は どれ？', { kao: 'koto_futsuu' }); const h = await toraseru(g, mazeru([x, ...mazeru(L.filter((y) => y !== x)).slice(0, 2)]), x, { kami: 1, te: '「<b>' + esc(p.kim) + '</b>」は、「<b>' + esc(saki(p)) + '</b>」だよ。', kao: 'koto_futsuu' }); hanasu(g, h ? '下の句の 前に 取れた！' : 'うん、その札！', { kao: 'koto_ureshii' }); await ato(g, 1200); }
+    han++; tsugi();
+  }
+  return { michi, shugyo, shiru, tojiru() { han++; } };
+})();
+
 /* 07d_mono.js */
 'use strict';
 const mono = (() => {
@@ -1461,27 +1794,76 @@ const mono = (() => {
     JUN.forEach((i) => { for (let d = 1; d <= dan(i); d++) if (!yonda(KU[i].k + d)) a.push(KU[i].k + d); }); for (let c = 1; c <= Math.min(4, sumiKuni()); c++) if (!yonda('kaze' + c)) a.push('kaze' + c); return a;
   }
   let junbi = false;
-  async function start() { if (junbi) return; junbi = true; try { const a = nokori(); if (a.length && !(await yomu(a))) return; if (sumiKuni() === 5 && !M().fin) return shumaku(); chizu(); } finally { junbi = false; } }
+  async function start() { if (junbi) return; junbi = true; try { const a = nokori(); if (a.length && !(await yomu(a))) return; if (sumiKuni() === 5 && !M().fin) return shumaku(); if (!S.michi) return manabu.michi(chizu); chizu(); } finally { junbi = false; } }
 
+  const CHI = { yoko: { 青: [27, 27], 桃: [64, 17], 黄: [79, 30], 緑: [24, 73], 橙: [66, 78] }, tate: { 青: [13, 20], 桃: [82, 29], 黄: [13, 51], 緑: [44, 84], 橙: [61, 71] } }, IROMI = [0, 0.3, 0.52, 0.74, 1];
+  let maeIro = {};
+  const tsugiKuni = () => JUN.find((i) => dan(i) > 0 && dan(i) < 4) || JUN.find((i) => dan(i) < 4);
   function chizu() {
-    const z = $('#scr-chizu'), fin = M().fin; document.body.classList.add('koi'); MUS.play('hon');
-    z.innerHTML = '<div class="cT"><button class="back">← トップ</button><b>千年京の 五つの国</b><span>' + (fin ? 'ぜんぶ もどった' : sumiKuni() === 5 ? '都の空が さわがしい' : 'どの国からでも行ける') + '</span></div><div class="byobu">' + JUN.map((i) => { const d = dan(i), u = KU[i]; return '<button class="ougi" data-i="' + i + '" aria-label="' + u.na + '"><img class="g" src="img/mono/' + u.e + '.webp" style="object-position:' + u.x * 100 + '% 50%" alt=""><img class="c" src="img/mono/' + u.e + '.webp" style="object-position:' + u.x * 100 + '% 50%;' + (d === 4 ? '' : '-webkit-mask-image:linear-gradient(to top,#000 ' + (d * 25 - (d ? 0 : 1)) + '%,transparent ' + (d * 25 + (d ? 12 : 0)) + '%);mask-image:linear-gradient(to top,#000 ' + (d * 25 - (d ? 0 : 1)) + '%,transparent ' + (d * 25 + (d ? 12 : 0)) + '%)') + '" alt=""><span class="in c-' + i + '">' + i + '</span><b>' + u.na + '</b><i>' + (d === 4 ? u.nai + 'が もどった' : u.nai + 'を なくした国') + '</i><em>' + [1, 2, 3, 4].map((x) => '<s class="' + (x <= d ? 'on' : '') + '"></s>').join('') + '</em></button>'; }).join('') + '</div>' +
-      (sumiKuni() === 5 ? '<button class="btn main shu" id="cS">' + (fin ? '終章を もういちど' : '終章へ') + '</button>' : '');
-    z.querySelector('.back').onclick = home.show; z.querySelectorAll('.ougi').forEach((b) => { b.onclick = () => hairu(b.dataset.i); }); if ($('#cS')) $('#cS').onclick = shumaku; mise('chizu');
+    const z = $('#scr-chizu'), fin = M().fin, c = sumiKuni(), T = tsugiKuni(), tate = innerHeight > innerWidth, f = tate ? 'sekaiT' : 'sekai'; document.body.classList.add('koi'); MUS.play('hon');
+    const so = (k, v) => { const o = maeIro[k] === undefined ? v : maeIro[k]; return '<i class="cI" data-k="' + k + '" data-v="' + v + '" style="opacity:' + o + ';background-image:url(' + heyaE(f + '_' + k) + ')"></i>'; };
+    z.innerHTML = '<div class="cM" data-f="' + f + '"><i class="cI ji" style="background-image:url(' + heyaE(f + '0') + ')"></i>' + JUN.map((i) => so(KU[i].k, IROMI[dan(i)])).join('') + so('to', 0.15 + c * 0.17) +
+      JUN.map((i, n) => { const d = dan(i); return (d < 4 ? '<img class="cK" src="img/mono/kumo' + (n % 4 + 1) + '.webp" style="left:' + (CHI[tate ? 'tate' : 'yoko'][i][0] - 12) + '%;top:' + (CHI[tate ? 'tate' : 'yoko'][i][1] + 6) + '%;opacity:' + (0.7 - d * 0.15) + ';animation-delay:-' + n * 7 + 's" alt="">' : ''); }).join('') + '</div>' +
+      JUN.map((i) => { const d = dan(i), u = KU[i]; return '<button class="ougi' + (i === T ? ' tsugiK' : '') + (d === 4 ? ' sumi' : '') + '" data-i="' + i + '" aria-label="' + u.na + '"><span class="nobori" style="background-image:url(' + heyaE('hata_' + u.k) + ')"><b>' + u.na + '</b></span><em>' + [1, 2, 3, 4].map((x) => '<img src="' + heyaE(x <= d ? 'hi1' : 'hi0') + '" alt="">').join('') + '</em>' + (i === T ? '<span class="kokoM"><img src="img/hito/tori.webp" alt=""><u>つぎは ここ</u></span>' : '') + '</button>'; }).join('') +
+      '<div class="cT"><button class="back">← トップ</button><b>千年京</b><button class="usuB" id="cM">' + (S.michi === 'toru' ? '力で 進む道' : '学ぶ道') + '<small>かえる</small></button></div>' +
+      '<p class="cH">' + (fin ? '五つの国が、ぜんぶ もどった' : c === 5 ? '都の空が さわがしい' : T && dan(T) ? KU[T].na + 'に、' + KU[T].nai + 'を とりもどそう' : '行きたい国を えらぼう。どの国からでも行ける') + '</p>' +
+      (c === 5 ? '<button class="btn main shu" id="cS">' + (fin ? '終章を もういちど' : '終章へ') + '</button>' : '');
+    z.querySelector('.back').onclick = home.show; z.querySelectorAll('.ougi').forEach((b) => { b.onclick = () => hairu(b.dataset.i); }); if ($('#cS')) $('#cS').onclick = shumaku; $('#cM').onclick = () => manabu.michi(chizu, chizu); mise('chizu'); chizuOki();
+    requestAnimationFrame(() => setTimeout(() => z.querySelectorAll('.cI[data-k]').forEach((e) => { e.style.opacity = e.dataset.v; maeIro[e.dataset.k] = e.dataset.v; }), 350));
   }
+  function chizuOki() {
+    const m = $('.cM'); if (!m || IMA !== 'chizu') return; const tate = m.dataset.f === 'sekaiT', w0 = tate ? 1024 : 1536, h0 = tate ? 1536 : 1024, W = innerWidth, H = innerHeight, s = Math.max(W / w0, H / h0), w = w0 * s, h = h0 * s, x = (W - w) / 2, y = (H - h) / 2;
+    Object.assign(m.style, { width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px' });
+    const ue = 6 + Math.max(...[...document.querySelectorAll('#scr-chizu .cT > *')].map((e) => e.getBoundingClientRect().bottom)); document.querySelectorAll('.ougi').forEach((b) => { const p = CHI[tate ? 'tate' : 'yoko'][b.dataset.i], bw = b.offsetWidth, bh = b.offsetHeight; b.style.left = Math.max(4, Math.min(W - bw - 4, x + w * p[0] / 100 - bw / 2)) + 'px'; b.style.top = Math.max(ue, Math.min(H - bh - (H < 480 ? 40 : W <= 640 ? 148 : 74), y + h * p[1] / 100 - bh / 2)) + 'px'; });
+  }
+  addEventListener('resize', () => { if (IMA !== 'chizu') return; const m = $('.cM'); if (m && (m.dataset.f === 'sekaiT') !== innerHeight > innerWidth) chizu(); else chizuOki(); });
   async function hairu(i) { if (junbi) return; const id = KU[i].k + '0'; if (!yonda(id)) { junbi = true; const ok = await yomu([id]); junbi = false; if (!ok) return; } kuni(i); }
 
-  const atarashii = (i, d) => DANKAI[i][d - 1];
+  const atarashii = (i, d) => DANKAI[i][d - 1], shiruK = (i, d) => 'ut' + KU[i].k + 'abcd'[d - 1];
+  const kuniE = (i) => { const u = KU[i], d = dan(i), m = 22 + d * 20, mask = d === 4 ? 'none' : d ? 'radial-gradient(circle at ' + u.x * 100 + '% ' + u.y * 100 + '%,#000 ' + m * 0.95 + '%,transparent ' + (m * 0.95 + 9) + '%)' : 'linear-gradient(transparent,transparent)'; return '<div class="kE"><img class="g" src="img/mono/' + u.e + '.webp" alt=""><img class="c" src="img/mono/' + u.e + '.webp" style="-webkit-mask-image:' + mask + ';mask-image:' + mask + '" alt=""></div>'; };
   function kuni(i) {
-    const z = $('#scr-kuni'), u = KU[i], d = dan(i), c = sumiKuni(), y = M().yomi || KAI[Math.min(4, c)], s = d >= 4; document.body.classList.add('koi'); MUS.play({ 青: 'kai', 黄: d ? 'asa' : 'kai', 緑: 'tama', 橙: 'yane', 桃: 'negai' }[i]);
-    const m = 22 + d * 20, mask = d === 4 ? 'none' : d ? 'radial-gradient(circle at ' + u.x * 100 + '% ' + u.y * 100 + '%,#000 ' + m * 0.95 + '%,transparent ' + (m * 0.95 + 9) + '%)' : 'linear-gradient(transparent,transparent)';
-    z.innerHTML = '<div class="kE"><img class="g" src="img/mono/' + u.e + '.webp" alt=""><img class="c" src="img/mono/' + u.e + '.webp" style="-webkit-mask-image:' + mask + ';mask-image:' + mask + '" alt=""></div><div class="cT"><button class="back">← 五つの国</button><b>' + u.na + '</b><span>歌人 ' + d * 5 + ' / 20人</span></div><div class="kP">' +
-      (s ? '<h2>' + u.nai + 'が もどった</h2><p>20人の歌人が、目をさました。</p><div class="row naka"><button class="btn main" id="kG">20まいで もう一番</button><button class="btn" id="kO">話を 読みかえす</button></div>'
-        : '<h2>' + DN[d] + 'の段　<small>場の札 ' + (d + 1) * 5 + 'まい</small></h2><p>新しい札。おすと、歌が見られる。</p><div class="atara">' + atarashii(i, d + 1).map((n) => { const p = FUDA[n - 1]; return '<button data-n="' + n + '"><b>' + esc(p.kim) + '</b><span>' + esc(p.kk.split(' ')[0].slice(p.kim.length)) + '</span></button>'; }).join('') + '</div><button class="btn main" id="kG">札取りを はじめる</button><div class="row naka"><button class="usuB" id="kY">下の句 ' + y[0] + '回・' + (y[1] === 'futsuu' ? 'ふつう' : 'ゆっくり') + '（かえる）</button>' + (d || yonda(u.k + '0') ? '<button class="usuB" id="kO">話を 読みかえす</button>' : '') + '</div>') + '</div>';
+    const z = $('#scr-kuni'), u = KU[i], d = dan(i), c = sumiKuni(), y = M().yomi || KAI[Math.min(4, c)], s = d >= 4, A = AITE[i], toru = S.michi === 'toru', shitta = !s && shitteru(shiruK(i, d + 1)); document.body.classList.add('koi'); MUS.play({ 青: 'kai', 黄: d ? 'asa' : 'kai', 緑: 'tama', 橙: 'yane', 桃: 'negai' }[i]);
+    const shiru = ['歌を 知る', () => manabu.shiru(atarashii(i, d + 1), u.na + '　' + DN[d] + 'の段', () => { oboeta(shiruK(i, d + 1)); kuni(i); }, () => kuni(i))], fuda = d === 3 ? [A.na + 'と 一番', () => ichiban(i)] : ['札を 取る', () => tatakau(i, d + 1)];
+    const [omo, uraa] = s ? [['20まいで もう一度', () => home.modoriTori(i, () => kuni(i))], [A.na + 'と もう一番', () => ichiban(i, 1)]] : toru ? [[A.na + 'と 一番<span class="s">勝てば、国が ぜんぶ もどる</span>', () => ichiban(i, d < 3)], d < 3 ? [DN[d] + 'の段から 進む', () => tatakau(i, d + 1)] : null] : shitta ? [fuda, ['歌を もう一度 見る', shiru[1]]] : [shiru, ['すぐに ' + fuda[0], fuda[1]]];
+    z.innerHTML = kuniE(i) + '<div class="cT"><button class="back">← 五つの国</button><b>' + u.na + '</b><button class="usuB" id="kY">読み方<small>下の句 ' + y[0] + '回・' + (y[1] === 'futsuu' ? 'ふつう' : 'ゆっくり') + '</small></button></div><div class="kP' + (s ? ' owaK' : '') + '">' +
+      '<div class="danM">' + [1, 2, 3, 4].map((x) => '<div class="' + (x <= d ? 'sumi' : x === d + 1 ? 'ima' : '') + '">' + (x < 4 ? '<img src="' + heyaE(x <= d ? 'hi1' : 'hi0') + '" alt="">' : '<img class="kaoM" src="img/kajin/' + ('00' + A.n).slice(-3) + '.webp" alt="">') + '<small>' + (x < 4 ? DN[x - 1] : '一番') + '</small></div>').join('<u></u>') + '</div>' +
+      (s ? '<h2>' + u.nai + 'が もどった</h2><p>20人の歌人が、目をさました。</p>' : '<h2>' + (toru && d < 3 ? A.na + 'が まっている' : DN[d] + 'の段') + '</h2><p>' + (toru && d < 3 ? 'この国の 20まいで、いきなり勝負。' : d === 3 ? '新しい五首も まざる。相手より 早く 取ろう。' : shitta ? '五首を おぼえた。場の札は ' + (d + 1) * 5 + 'まい。' : '新しい五首。まずは 絵と声で。') + '</p>' + (toru && d < 3 ? '' : '<div class="atara">' + atarashii(i, d + 1).map((n) => { const p = FUDA[n - 1]; return '<button data-n="' + n + '" class="' + (shitta || S.atta.includes(n) ? '' : 'mada') + '" style="--e:url(img/keshiki/' + ('00' + n).slice(-3) + '.webp)"><span><b>' + esc(p.kim) + '</b>' + esc(kuKami(p)[0].slice(p.kim.length)) + '</span></button>'; }).join('') + '</div>')) +
+      '<div class="kB"><button class="btn main" id="kG">' + omo[0] + '</button>' + (uraa ? '<button class="btn" id="kS">' + uraa[0] + '</button>' : '') + (d || yonda(u.k + '0') ? '<button class="usuB" id="kO">話を 読みかえす</button>' : '') + '</div></div>';
     z.querySelector('.back').onclick = chizu; z.querySelectorAll('.atara button').forEach((b) => { b.onclick = () => mihon(+b.dataset.n); });
-    $('#kG').onclick = () => (s ? home.modoriTori(i, () => kuni(i)) : tatakau(i, d + 1)); if ($('#kO')) $('#kO').onclick = () => yomikaesu(i);
-    if ($('#kY')) $('#kY').onclick = () => modal('<div class="h">読み方を えらぶ</div>' + yomikata(), (b) => { S.kai = y[0]; S.haya = y[1]; erabiTsunagu(b); b.querySelectorAll('.pill').forEach((x) => x.addEventListener('click', () => { M().yomi = [S.kai, S.haya]; hozon(); })); $('#mClose').onclick = () => { $('#modal').classList.remove('on'); kuni(i); }; });
+    $('#kG').onclick = omo[1]; if ($('#kS')) $('#kS').onclick = uraa[1]; if ($('#kO')) $('#kO').onclick = () => yomikaesu(i);
+    $('#kY').onclick = () => modal('<div class="h">読み方を えらぶ</div>' + yomikata(), (b) => { S.kai = y[0]; S.haya = y[1]; erabiTsunagu(b); b.querySelectorAll('.pill').forEach((x) => x.addEventListener('click', () => { M().yomi = [S.kai, S.haya]; hozon(); })); $('#mClose').onclick = () => { $('#modal').classList.remove('on'); kuni(i); }; });
     mise('kuni');
+  }
+
+  const AITE = {
+    青: { n: 57, na: '紫式部', mae: 'わたしの歌の月は、どこへ かくれたのでしょう。', kati: '……ああ。雲の むこうに、月が 見えます。' },
+    黄: { n: 55, na: '藤原公任', mae: '滝の音は、とうに やんだ。名前も、もう……。', kati: '聞こえる。名は、まだ ながれていた。' },
+    緑: { n: 35, na: '紀貫之', mae: 'ふるさとの花の かおりを、思い出せぬ。', kati: 'これだ。昔のままの、梅の かおりだ。' },
+    橙: { n: 77, na: '崇徳院', mae: '川は 二つに われた。もう、会えぬのか。', kati: 'われても、また 会えたな。' },
+    桃: { n: 66, na: '行尊', mae: '山の中に ひとり。桜も、わたしを わすれた。', kati: '山桜よ。おまえは、おぼえていてくれたか。' },
+  };
+  const TI = [[2.1, '下の句を 二回 聞いてから'], [1.6, '下の句の 二回目の とちゅうで'], [1.1, '下の句を 一回 聞いてから'], [0.6, '下の句の とちゅうで'], [0.3, '下の句の はじめで'], [0.12, '上の句の すぐあとに']];
+  function ichiban(i, ikinari, matsu) {
+    const z = $('#scr-ma'), A = AITE[i], u = KU[i], t = ikinari ? 5 : Math.min(4, sumiKuni()), saki = ikinari ? 10 : 7, y = ikinari ? [1, 'futsuu'] : M().yomi || KAI[t], e = 'img/kajin/' + ('00' + A.n).slice(-3) + '.webp', L = DANKAI[i].flat(), nete = dan(i) < 4; document.body.classList.add('koi'); MUS.play('kai');
+    z.innerHTML = kuniE(i) + '<div class="cT"><button class="back">← もどる</button><b>' + u.na + 'の 一番</b><span></span></div><div class="vs"><div class="vL"><img src="img/hito/hero.webp" alt=""><b>' + esc(S.na || '歌守') + '</b></div><div class="vM"><i>一</i><i>番</i></div><div class="vR' + (nete ? ' nete' : '') + '"><img src="' + e + '" alt=""><b>' + A.na + '</b></div></div>' +
+      '<div class="kP vsP"><p class="serifu">' + (nete ? A.mae : 'もう一度、手合わせを ねがおう。') + '</p><ul><li>先に <b>' + saki + 'まい</b> 取ったほうが 勝ち</li><li>相手は <b>' + TI[t][1] + '</b> 手が出る' + (matsu ? '<br>（いまは、少し 待ってくれる）' : '') + '</li></ul><button class="btn main" id="vG">いざ、一番</button></div>';
+    z.querySelector('.back').onclick = () => kuni(i); mise('ma');
+    $('#vG').onclick = () => {
+      S.kai = y[0]; S.haya = y[1]; MUS.stop(); document.body.classList.remove('koi'); const ha = y[1] === 'yukkuri' ? 0.85 : 1, atara = ikinari ? [] : DANKAI[i][3], hoka = mazeru(L.filter((n) => !atara.includes(n))).slice(0, saki * 2 - 1 - atara.length);
+      tori.asobu({ iro: i, dai: '', ba: L.map((n) => FUDA[n - 1]), yomu: mazeru([...atara, ...hoka]).map((n) => FUDA[n - 1]), modoru: () => kuni(i), aite: { na: A.na, e, saki, ma: () => (9400 + TI[t][0] * 10100) / ha + 400 + Math.random() * 3200 + (Math.random() < 0.14 ? 5000 : 0) + (matsu ? 7000 : 0) }, owari: (kachi, torare) => (kachi ? katta(i) : maketa(i, ikinari, matsu, torare)) });
+    };
+  }
+  async function katta(i) {
+    const mae = dan(i), k = KU[i].k; if (mae === 4) { document.body.classList.add('koi'); const A = AITE[i]; kuni(i); return modal('<div class="kekka"><img src="img/kajin/' + ('00' + A.n).slice(-3) + '.webp" alt=""><div class="big">勝ち！</div><p class="hitokoto">' + A.na + '「みごとな 一番だった。」</p></div>'); }
+    const A = AITE[i], nemui = [A.n, ...DANKAI[i].flat().filter((n) => n !== A.n && !S.atta.includes(n))]; DANKAI[i].flat().forEach((n) => { if (!S.atta.includes(n)) S.atta.push(n); }); M().dan[i] = 4; hozon();
+    const a = []; for (let d = mae + 1; d <= 4; d++) if (!yonda(k + d)) a.push(k + d); const c = sumiKuni(); if (c < 5 && !yonda('kaze' + c)) a.push('kaze' + c);
+    if (!(await yomu(a, { okiru: nemui.slice(0, 5), e: 'img/mono/' + KU[i].e + '.webp' }))) return; if (sumiKuni() === 5 && !M().fin) return shumaku(); chizu();
+  }
+  function maketa(i, ikinari, matsu, T) {
+    const z = $('#scr-ma'), A = AITE[i]; document.body.classList.add('koi'); MUS.play('negai');
+    z.innerHTML = kuniE(i) + '<div class="cT"><button class="back">← ' + KU[i].na + '</button><b>あと 一歩</b><span></span></div><div class="kP vsP make"><img class="mkI" src="img/kajin/' + ('00' + A.n).slice(-3) + '.webp" alt=""><p class="serifu">まだ、思い出せない……。</p><p>取られた札を おぼえて、もう一番。</p><div class="torareF">' + T.map((p) => '<button data-n="' + p.n + '"><b>' + esc(p.kim) + '</b><span class="fuda">' + torifuda(p) + '</span></button>').join('') + '</div><div class="kB"><button class="btn main" id="vR">この ' + T.length + 'まいを れんしゅう</button><button class="btn" id="vG">すぐに もう一番</button><button class="btn" id="vM">少し 待ってもらって もう一番</button></div></div>';
+    const m = () => maketa(i, ikinari, matsu, T); z.querySelector('.back').onclick = () => kuni(i); z.querySelectorAll('.torareF button').forEach((b) => { b.onclick = () => mihon(+b.dataset.n); }); $('#vG').onclick = () => ichiban(i, ikinari, matsu); $('#vM').onclick = () => ichiban(i, ikinari, 1);
+    $('#vR').onclick = () => { MUS.stop(); document.body.classList.remove('koi'); const h = mazeru(DANKAI[i].flat().map((n) => FUDA[n - 1]).filter((p) => !T.includes(p))).slice(0, 5); tori.asobu({ iro: i, ba: [...T, ...h], yomu: mazeru(T), modoru: m, owari: () => ichiban(i, ikinari, matsu) }); }; mise('ma');
   }
   function mihon(n) { const p = FUDA[n - 1]; MUS.duck(1); modal((E_ARU.includes('k' + ('00' + n).slice(-3)) ? '<img class="kei" src="img/keshiki/' + ('00' + n).slice(-3) + '.webp" alt="">' : '') + '<div class="uraK"><b>' + esc(p.kim) + '</b>' + esc(p.kk.split(' ').join('').slice(p.kim.length)) + '</div><div class="uraS">' + esc(p.sk.split(' ').join('')) + '</div><div class="uraJ">' + esc(p.kami) + '<br>' + esc(p.shimo) + '</div><button class="btn" id="mK">歌を きく</button>', () => { $('#mK').onclick = () => yomi.nagasu([yomi.kami(p), yomi.shimo(p)]); }); }
   function yomikaesu(i) {
@@ -1490,7 +1872,7 @@ const mono = (() => {
   function tatakau(i, d) {
     const L = DANKAI[i].slice(0, d).flat(), atara = DANKAI[i][d - 1], mae = mazeru(DANKAI[i].slice(0, d - 1).flat()).slice(0, 5), y = M().yomi || KAI[Math.min(4, sumiKuni())]; S.kai = y[0]; S.haya = y[1]; MUS.stop();
     const nemui = atara.filter((n) => !S.atta.includes(n)); document.body.classList.remove('koi');
-    tori.asobu({ iro: i, dai: KU[i].na + '　' + DN[d - 1] + 'の段', ba: L.map((n) => FUDA[n - 1]), yomu: mazeru([...atara, ...mae]).map((n) => FUDA[n - 1]), mieru: d === 1, modoru: () => kuni(i), owari: async () => {
+    tori.asobu({ iro: i, dai: KU[i].na + '　' + DN[d - 1] + 'の段', ba: L.map((n) => FUDA[n - 1]), yomu: mazeru([...atara, ...mae]).map((n) => FUDA[n - 1]), mieru: d === 1 && sumiKuni() === 0, kibishii: 1, modoru: () => kuni(i), owari: async () => {
       if (dan(i) < d) { M().dan[i] = d; hozon(); } const a = [KU[i].k + d]; if (d === 4) { const c = sumiKuni(); if (c < 5 && !yonda('kaze' + c)) a.push('kaze' + c); }
       if (!(await yomu(a, { okiru: nemui, e: 'img/mono/' + KU[i].e + '.webp' }))) return; if (d === 4) { if (sumiKuni() === 5 && !M().fin) return shumaku(); return chizu(); } kuni(i);
     } });
@@ -1503,23 +1885,25 @@ const mono = (() => {
     M().fin = 1; hozon(); const z = $('#scr-owari'), L = mazeru(FUDA.map((p) => p.n)), g = (a, c) => '<div class="nagare ' + c + '"><div>' + [...a, ...a].map((n) => '<img src="img/kajin/' + ('00' + n).slice(-3) + '.webp" alt="">').join('') + '</div></div>'; document.body.classList.add('koi'); MUS.play('dai');
     z.innerHTML = '<img class="oE" src="img/mono/m08.webp" alt=""><div class="oT"><h1>歌守</h1><p>百人の歌人が、目をさました。</p></div>' + g(L.slice(0, 50), 'a') + g(L.slice(50), 'b') + '<div class="oB"><button class="btn main" id="oK">歌人帖の さいごのページへ</button><button class="btn" id="oC">五つの国へ</button></div>'; $('#oK').onclick = () => kajin.show(true); $('#oC').onclick = chizu; mise('owari');
   }
-  const shirase = () => { const m = M(); if (!yonda('op')) return ['物語を はじめる', '序章　忘れ風']; if (m.fin) return ['物語の 都へ', '五つの国が もどった']; const a = nokori(); if (a.length) return ['物語の つづき', daiOf(a[0])]; if (sumiKuni() === 5) return ['物語の つづき', '終章']; const i = JUN.find((x) => dan(x) > 0 && dan(x) < 4); return ['物語の つづき', i ? KU[i].na + '　' + DN[dan(i)] + 'の段' : '五つの国']; };
-  return { start, chizu, kuni, shirase, yomu, get M() { return M(); }, _t: { tatakau, shumaku, shimekukuri, KU } };
+  const shirase = () => { const m = M(); if (!yonda('op')) return ['物語を はじめる', '序章　忘れ風']; if (m.fin) return ['物語の 都へ', '五つの国が もどった']; const a = nokori(); if (a.length) return ['物語の つづき', daiOf(a[0])]; if (sumiKuni() === 5) return ['物語の つづき', '終章']; const i = JUN.find((x) => dan(x) > 0 && dan(x) < 4); return ['物語の つづき', i ? KU[i].na + '　' + (dan(i) === 3 ? AITE[i].na + 'と 一番' : DN[dan(i)] + 'の段') : '五つの国']; };
+  return { start, chizu, kuni, shirase, yomu, get M() { return M(); }, _t: { tatakau, ichiban, katta, maketa, AITE, shumaku, shimekukuri, KU } };
 })();
 
 /* 08_home.js */
 'use strict';
 const home = (() => {
   function show() {
-    document.body.classList.remove('dainari'); document.body.classList.add('koi'); taisen.tojiru(); hyaku.tojiru(); meijin.tojiru(); butai.tojiru(); yomi.stop(); $('#modal').classList.remove('on'); const m = mono.shirase();
+    document.body.classList.remove('dainari'); document.body.classList.add('koi'); tori.tojiru(); taisen.tojiru(); hyaku.tojiru(); meijin.tojiru(); manabu.tojiru(); butai.tojiru(); yomi.stop(); $('#modal').classList.remove('on'); const m = mono.shirase();
     $('#scr-home').innerHTML = '<div class="menu"><button class="btn main" id="hM"><b>' + m[0] + '</b><span class="s">' + esc(m[1]) + '</span></button><div class="hG">' +
       '<button id="hI"><b>札取り</b><span>20まい・<wbr>百首ぜんぶ</span></button><button id="hT"><b>たいせん</b><span>2人で・名人戦</span></button><button id="hC"><b>坊主めくり</b><span>かるた茶屋</span></button><button id="hK"><b>歌人帖</b><span>' + S.atta.length + ' / 100人</span></button></div></div><button id="hA"></button><p class="saku">© 2026 カワイ（KawaiLab）｜授業で自由に使えます｜無断の再配布・改変は禁止</p>';
     naosu(); HIKAE.youji(); $('#hA').onclick = aikotoba.show; butai.daiE($('#scr-home'), document.body.classList.contains('kaimaku')); $('#hM').onclick = mono.start; $('#hI').onclick = () => iro('tori'); $('#hT').onclick = () => iro('taisen'); $('#hC').onclick = () => { document.body.classList.remove('koi'); MUS.stop(); chaya.start(); }; $('#hK').onclick = () => kajin.show(); mise('home'); MUS.play('tama');
   }
   function naosu() { if (!$('#hA')) return; const m = mono.shirase(), a = !HIKAE.NAI && susunda(S) && !S.mita; $('#hM b').textContent = m[0]; $('#hM .s').textContent = m[1]; $('#hK span').textContent = S.atta.length + ' / 100人'; $('#hA').className = a ? 'mada' : ''; $('#hA').innerHTML = (HIKAE.NAI ? '記録' : 'あいことば') + (a ? '<span>を 書いておこう</span>' : ''); }
   function iro(doko) {
-    modal('<div class="h">' + (doko === 'tori' ? '札取り　どの色にする？' : 'たいせん　2人で どの色にする？') + '</div><div class="iroG">' + IRO.map((i) => { const m = FUDA.filter((p) => p.iro === i); return '<button class="iroB c-' + i + '" data-i="' + i + '"><b>' + i + '</b><small>' + IRO_YOMI[i] + '</small><span>' + m.filter((p) => S.atta.includes(p.n)).length + ' / 20</span></button>'; }).join('') + '</div><button class="btn joukyu" id="mJou">' + (doko === 'tori' ? '百首ぜんぶを 取る<span class="s">100まい・とちゅうで やめられる</span>' : '名人戦<span class="s">1人で たたかう・場にない歌も 読まれる</span>') + '</button>',
-      (b) => { $('#mJou').onclick = () => { $('#modal').classList.remove('on'); (doko === 'tori' ? hyaku : meijin).start(); }; b.querySelectorAll('.iroB').forEach((x) => { x.onclick = () => { $('#modal').classList.remove('on'); document.body.classList.remove('koi'); MUS.stop(); (doko === 'tori' ? tori : taisen).start(x.dataset.i); }; }); });
+    if (doko === 'tori' && !S.michi) return manabu.michi(() => iro(doko), show);
+    const T = doko === 'tori'; document.body.classList.remove('dainari'); document.body.classList.add('koi'); tori.tojiru(); taisen.tojiru(); hyaku.tojiru(); meijin.tojiru(); yomi.stop(); MUS.play('tama');
+    heya($('#scr-iro'), { e: T ? 'h01' : 'h03', t: T ? '札取り' : 'たいせん', c: 'iroW', modoru: show, naka: '<p class="iroQ">' + (T ? 'どの色の札で 取る？' : '2人で 向かい合う。どの色の札？') + '</p><div class="iroG">' + IRO.map((i) => { const m = FUDA.filter((p) => p.iro === i); return '<button class="iroB" data-i="' + i + '" style="--u:url(' + heyaE('ura_' + { 青: 'ao', 桃: 'mo', 黄: 'ki', 緑: 'mi', 橙: 'da' }[i]) + ')"><span class="yamaF"><i></i><i></i><i></i></span><b class="c-' + i + '"><ruby>' + i + '<rt>' + IRO_YOMI[i] + '</rt></ruby></b><span class="n">' + m.filter((p) => S.atta.includes(p.n)).length + ' / 20人</span></button>'; }).join('') + '</div><button class="btn joukyu" id="mJou">' + (T ? '百首ぜんぶを 取る<span class="s">とちゅうで やめて、つづきから できる</span>' : '名人戦<span class="s">1人で たたかう・場にない歌も 読まれる</span>') + '</button>' + (T ? '<button class="usuB kuro" id="iS">翁の修行（3分）</button>' : '') });
+    mise('iro'); $('#mJou').onclick = () => (T ? hyaku : meijin).start(); if ($('#iS')) $('#iS').onclick = () => manabu.shugyo(() => iro(doko), () => iro(doko)); $('#scr-iro').querySelectorAll('.iroB').forEach((x) => { x.onclick = () => { document.body.classList.remove('koi'); MUS.stop(); (T ? tori : taisen).start(x.dataset.i); }; });
   }
   return { show, iro, naosu, modoriTori: (i, f) => tori.start(i, f) };
 })();
