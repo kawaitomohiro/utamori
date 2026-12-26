@@ -54,8 +54,8 @@ small{font-size:.72em}
 .ba{display:grid;gap:6px;justify-content:center;align-content:center}
 .fuda{position:relative;width:var(--w);height:calc(var(--w)*73/53);background:#fdf6e4;border:max(2px,calc(var(--w)*.035)) solid #3f6b46;border-radius:calc(var(--w)*.05);box-shadow:0 2px 4px rgba(30,30,0,.35);overflow:hidden}
 .tate{position:absolute;inset:0;display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-start;padding-top:calc(var(--w)*.07);gap:calc(var(--w)*.035)}
-.tate i{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;font:700 calc(var(--w)*.228)/1.05 var(--min);white-space:nowrap}
-.tate.roku i{font-size:calc(var(--w)*.2)}
+.tate i{writing-mode:vertical-rl;-webkit-writing-mode:vertical-rl;font:700 calc(var(--w)*.245)/1.05 var(--min);white-space:nowrap}
+.tate.roku{padding-top:calc(var(--w)*.035)}.tate.roku i{font-size:calc(var(--w)*.21)}.asoE .tate{padding-top:calc(var(--w)*.07)}.asoE .tate i{font-size:calc(var(--w)*.228)}.asoE .tate.roku i{font-size:calc(var(--w)*.2)}
 .fuda.tora{animation:tora .45s forwards;pointer-events:none}
 @keyframes tora{40%{transform:translateY(-14px) rotate(-5deg)}100%{opacity:0;transform:translate(60px,-90px) rotate(20deg)}}
 .fuda.buru{animation:buru .35s}
@@ -1153,7 +1153,7 @@ const hyaku = (() => {
   const nokori = () => T.jun.length + T.ato.reduce((a, x) => a + x.length, 0);
   function start() {
     han++; dan = ''; yomi.stop(); document.body.classList.remove('koi'); MUS.stop(); const m = tsuzuki().hyaku;
-    const w = [100, 50, 25].filter((n) => n === 25 || haba(n) >= 44); if (!w.includes(S.hw)) S.hw = w[0]; if (S.ha === undefined) S.ha = 60;
+    const w = [100, 50, 25].filter((n) => n === 25 || haba(n) >= 54); if (!w.includes(S.hw)) S.hw = w[0]; if (S.ha === undefined) S.ha = 60;
     heya(Z(), { e: 'h01', t: '百首の札取り', k: 'hyaku', modoru: () => home.iro('tori'), naka: (m ? '<button class="btn main tsuzuki" id="hyT">つづきから<span class="s">のこり ' + (m.jun.length + m.ato.reduce((a, x) => a + x.length, 0)) + 'まい</span></button><div class="lab">はじめから する</div>' : '') +
       (w.length > 1 ? '<div class="lab">ならべる札</div><div class="row" data-g="hw">' + w.map((n) => '<button class="pill" data-v="' + n + '">' + (n === 100 ? '100まい' : n + 'まいずつ') + '</button>').join('') + '</div>' : '') +
       komaka('こまかく きめる', '<div class="lab">おぼえる時間</div><div class="row" data-g="ha"><button class="pill" data-v="0">なし</button><button class="pill" data-v="60">1分</button><button class="pill" data-v="180">3分</button></div>' + yomikata()) + '<button class="btn' + (m ? '' : ' main') + ' hajime" id="hyG">はじめる</button>' });
@@ -1323,7 +1323,7 @@ const meijin = (() => {
   const Z = () => $('#scr-meijin'), F = (n) => FUDA[n - 1], DANSU = () => (T.mai === 25 ? 3 : 2), kazu = (k) => T.jin[k].filter(Boolean).length, jinOf = (n) => (T.jin[0].includes(n) ? 0 : T.jin[1].includes(n) ? 1 : -1);
   const moji = (t, naka) => { const e = $('#mjTxt'); if (!e) return; e.textContent = t; e.parentNode.classList.toggle('naka', !!naka); };
   const hayasa = () => (S.haya === 'yukkuri' ? 0.85 : 1), F_ = () => !!window.__fast;
-  const okeru = () => { const W = innerWidth - (innerWidth > innerHeight ? 170 : 24), H = innerHeight - (innerWidth > innerHeight ? 84 : 200); return Math.min((W - 60) / 11, (H - 40) / 6 * 53 / 73) >= 40; };
+  const okeru = () => { const W = innerWidth - (innerWidth > innerHeight ? 170 : 24), H = innerHeight - (innerWidth > innerHeight ? 84 : 200); return Math.min((W - 60) / 11, (H - 40) / 6 * 53 / 73) >= 54; };
   function start() {
     han++; dan = ''; yomi.stop(); clearTimeout(cpuT); document.body.classList.remove('koi', 'dainari'); MUS.stop(); const m = tsuzuki().meijin, w = okeru() ? [25, 10] : [10];
     if (!AITE[S.mj]) S.mj = 'koto'; if (!w.includes(S.mm)) S.mm = 10; if (S.ma === undefined) S.ma = 60; if (!S.ms) S.ms = 'yomi';
